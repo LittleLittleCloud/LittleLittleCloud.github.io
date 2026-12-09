@@ -1,6 +1,7 @@
 ---
 title: Machine Space：让多个 Agent 共用一台机器
 date: 2026-12-08
+cover: /blog/machine-space/cover-zh.png
 summary: 很多 AI agent 已经支持 SSH remote，但每个都要单独配置。Machine Space 把共享机器收敛到一个 space 里，通过共享 space 来复用。
 ---
 

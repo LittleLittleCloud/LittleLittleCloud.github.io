@@ -1,6 +1,7 @@
 ---
 title: "Machine Space: one computer, shared by many agents"
 date: 2026-12-08
+cover: /blog/machine-space/cover-en.png
 summary: Many AI agents can already work over SSH remote, but each one has to be set up on its own. Machine Space puts a shared computer into a single space, so sharing the space is all it takes to reuse it.
 ---
 

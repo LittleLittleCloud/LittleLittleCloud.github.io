@@ -43,7 +43,12 @@ export default function PostPage({ post }: PostPageProps) {
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.summary} />
         <meta property="article:published_time" content={post.date} />
-        <meta name="twitter:card" content="summary" />
+        {post.cover && <meta property="og:image" content={`${SITE_URL}${post.cover}`} />}
+        {post.cover && <meta property="og:image:width" content="1200" />}
+        {post.cover && <meta property="og:image:height" content="630" />}
+        {post.cover && <meta property="og:image:alt" content={post.title} />}
+        {post.cover && <meta name="twitter:image" content={`${SITE_URL}${post.cover}`} />}
+        <meta name="twitter:card" content={post.cover ? "summary_large_image" : "summary"} />
         {TWITTER_HANDLE && <meta name="twitter:site" content={`@${TWITTER_HANDLE}`} />}
         <meta name="twitter:title" content={post.title} />
         <meta name="twitter:description" content={post.summary} />
@@ -51,6 +56,16 @@ export default function PostPage({ post }: PostPageProps) {
 
       <article lang={htmlLang}>
         <header className="mb-10">
+          {post.cover && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={post.cover}
+              alt=""
+              width={1200}
+              height={630}
+              className="mb-8 aspect-[40/21] w-full rounded-2xl border border-slate-200 object-cover dark:border-slate-800"
+            />
+          )}
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">{post.title}</h1>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
             <time dateTime={post.date} className="tabular-nums">

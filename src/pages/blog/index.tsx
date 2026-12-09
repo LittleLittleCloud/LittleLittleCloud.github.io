@@ -41,6 +41,19 @@ export default function BlogIndex({ posts }: BlogIndexProps) {
             key={post.slug}
             className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
           >
+            {post.versions[0].cover && (
+              <Link href={`/blog/${post.versions[0].lang}/${post.slug}`} tabIndex={-1} aria-hidden>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={post.versions[0].cover}
+                  alt=""
+                  width={1200}
+                  height={630}
+                  loading="lazy"
+                  className="mb-5 aspect-[40/21] w-full rounded-xl border border-slate-200 object-cover dark:border-slate-800"
+                />
+              </Link>
+            )}
             <time dateTime={post.date} className="text-sm tabular-nums text-slate-500 dark:text-slate-400">
               {post.date}
             </time>

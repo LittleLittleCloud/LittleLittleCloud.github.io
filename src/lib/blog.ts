@@ -4,6 +4,7 @@
 //   title: Post title
 //   date: 2026-12-08
 //   summary: One or two sentences for the list page and meta description.
+//   cover: /blog/<slug>/cover-<lang>.png   (optional, 1200×630; social card, list and page header)
 //   ---
 //
 // Read at build time only (getStaticProps / getStaticPaths); the site is a static export.
@@ -17,6 +18,7 @@ export type PostMeta = {
   title: string;
   date: string; // YYYY-MM-DD
   summary: string;
+  cover: string | null; // site-relative path
 };
 
 export type Post = PostMeta & { body: string; langs: Lang[] };
@@ -52,7 +54,7 @@ function slugs(): string[] {
 export function getPost(slug: string, lang: Lang): Post {
   const { data, body } = parse(fs.readFileSync(path.join(BLOG_DIR, slug, `${lang}.md`), "utf8"));
   if (!data.title || !data.date) throw new Error(`content/blog/${slug}/${lang}.md needs a title and a date`);
-  return { slug, lang, title: data.title, date: data.date, summary: data.summary ?? "", body, langs: langsOf(slug) };
+  return { slug, lang, title: data.title, date: data.date, summary: data.summary ?? "", cover: data.cover || null, body, langs: langsOf(slug) };
 }
 
 /** Every (slug, lang) pair that has a file. */
