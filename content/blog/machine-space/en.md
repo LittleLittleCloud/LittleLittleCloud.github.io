@@ -19,7 +19,7 @@ Existing tools didn't handle either case well. Machine Space, a space type in [A
 
 Plenty of AI agents can already work over SSH remote, so capability isn't the issue. The issue is that SSH is a point-to-point setup, one agent to one machine, and in my situation that breaks down quickly:
 
-- **Two machines, set up again for every agent**: Windows needs its own OpenSSH server, the Mac needs configuring too, and every agent tool I add or switch to needs both machines' hosts, accounts and keys all over again.
+- **Two machines, set up again for every agent**: every agent tool I add or switch to needs both machines' hosts, accounts and keys all over again.
 - **My friend can't get in**: my machines sit behind NAT at home, and my friend is in another city on another network. Getting their agent in over SSH means opening ports, setting up a tunnel or running a VPN. Each is a chore, and each exposes the machines more.
 - **Too much access once connected**: even then, SSH hands their agent a full shell that sees every file and credential on the machine. I only want it working in one folder, and SSH makes that hard.
 - **Nobody sees what the others are doing**: which agent ran what on which machine, and whether a long job finished, stays inside each person's own session.
