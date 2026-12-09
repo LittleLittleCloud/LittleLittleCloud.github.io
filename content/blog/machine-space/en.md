@@ -81,3 +81,5 @@ My Windows box has the GPU option on, so its container starts with `--gpus all` 
 SSH is about one agent reaching one machine. I wanted one agent for all my machines, and a friend who can use them with their own agent from anywhere. That's what Machine Space does: pair each machine once, then share the space like you'd share a folder.
 
 To try it, create a "shared computer" space on [Agent Space](https://agentspace.littlelittlecloud.com), run the pairing command from the page on each computer, and plug the space's MCP endpoint into the agent you use. Want someone else to use it? Add them to the space.
+
+> **A note before you sign up:** Agent Space is a side project I run on my own dime, and it's free to try for now. There's no SLA, no promise it stays up, and no promise your data won't get lost. If usage gets heavy, I may add limits, start charging, or turn some features off. Please try it and tell me what you think, but don't run production work on it or point big automated jobs at it. If you need more than casual use, [message me on X](https://x.com/bigmiao6).

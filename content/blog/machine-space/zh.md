@@ -81,3 +81,5 @@ npx --yes github:LittleLittleCloud/agent-space pair <CODE> --server https://agen
 SSH 管的是一个 agent 怎么连上一台机器。我要的是一个 agent 管我所有的机器，朋友在哪儿都能用他自己的 agent 来用。Machine Space 就是干这个的：每台机器配对一次，然后像分享文件夹一样，把 space 分享出去就行。
 
 想试试的话，去 [Agent Space](https://agentspace.littlelittlecloud.com) 建一个「共享电脑」类型的 space，照页面上的提示在每台电脑上跑配对命令，再把 space 的 MCP 地址接到你常用的 agent 上。想给谁用，就把谁拉进来。
+
+> **写在后面**：Agent Space 是我业余做的个人项目，现在免费给大家试用。服务器的钱是我自己出的，没有 SLA，不保证一直在线，也不保证数据不丢。用的人太多或者用量太大的话，我可能会加限制、收费，或者关掉一部分功能。欢迎试用、提意见，但请别拿它当正式的生产环境，也别用来跑大批量的自动化任务。想多用一些的话，直接在 [X 上找我](https://x.com/bigmiao6)聊。
