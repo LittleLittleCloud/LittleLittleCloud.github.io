@@ -1,22 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="以前每个 agent 各配一遍 SSH；现在机器只配一次" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" role="img" aria-label="以前每个 agent 各配一遍 SSH；用 Machine Space，机器配对一次，共享 space 即可使用" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">
 <style>
-.ink{fill:#0f172a}.quiet{fill:#64748b}.box{fill:none;stroke:#94a3b8;stroke-width:1.25}.ln{fill:none;stroke:#94a3b8;stroke-width:1.25}.rule{stroke:#e2e8f0}
-.bg{fill:#fff}.acc{fill:#2563eb;fill-opacity:.12;stroke:#2563eb;stroke-width:2}.head{fill:#94a3b8}
-@media (prefers-color-scheme: dark){.bg{fill:#0f172a}.ink{fill:#f1f5f9}.quiet{fill:#94a3b8}.box,.ln{stroke:#64748b}.head{fill:#64748b}.rule{stroke:#334155}.acc{fill:#3b82f6;stroke:#60a5fa;fill-opacity:.18}}
+.bg{fill:#ffffff}.panel{fill:#f8fafc;stroke:#e2e8f0}.ink{fill:#0f172a}.ink2{fill:#334155}.quiet{fill:#64748b}
+.chip{fill:#fff;stroke:#cbd5e1;stroke-width:1.25}.screen{fill:#fff;stroke:#94a3b8;stroke-width:1.5}.stand{fill:#94a3b8}
+.dash{fill:none;stroke:#94a3b8;stroke-width:1.25;stroke-dasharray:4 3}
+.bad{fill:none;stroke:#f59e0b;stroke-width:1.75;stroke-dasharray:6 5}.sshbg{fill:#fef3c7;stroke:#f59e0b}.sshtx{fill:#92400e}
+.good{fill:none;stroke:#3b82f6;stroke-width:2}.ghead{fill:#3b82f6}.hub{fill:#2563eb}.hubsub{fill:#bfdbfe}
+.okbg{fill:#dcfce7}.okmark{fill:none;stroke:#16a34a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badbg{fill:#fee2e2}.badmark{fill:none;stroke:#dc2626;stroke-width:2;stroke-linecap:round}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0b1220}.panel{fill:#111a2e;stroke:#1e293b}.ink{fill:#f1f5f9}.ink2{fill:#cbd5e1}.quiet{fill:#94a3b8}
+.chip{fill:#0f172a;stroke:#334155}.screen{fill:#0f172a;stroke:#64748b}.stand{fill:#64748b}.dash{stroke:#64748b}
+.sshbg{fill:#451a03;stroke:#d97706}.sshtx{fill:#fcd34d}.good{stroke:#60a5fa}.ghead{fill:#60a5fa}
+.okbg{fill:#052e16}.okmark{stroke:#4ade80}.badbg{fill:#450a0a}.badmark{stroke:#f87171}}
 </style>
-<rect class="bg" width="760" height="310"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<text class="ink" x="24" y="30" font-size="15" font-weight="600">从 N 份 SSH 配置，收敛到一个共享的 space</text>
-<line class="rule" x1="380" y1="56" x2="380" y2="296"/>
-<text class="quiet" x="24" y="74" font-weight="600">以前</text>
-<text class="quiet" x="404" y="74" font-weight="600">Machine Space</text>
-<g class="ln"><path d="M160 120L240 165" marker-end="url(#arrow)"/><path d="M160 180H240" marker-end="url(#arrow)"/><path d="M160 240L240 195" marker-end="url(#arrow)"/></g>
-<rect class="box" x="40" y="100" width="120" height="40" rx="8"/><text class="ink" x="100" y="124" text-anchor="middle">Claude</text><rect class="box" x="40" y="160" width="120" height="40" rx="8"/><text class="ink" x="100" y="184" text-anchor="middle">ChatGPT</text><rect class="box" x="40" y="220" width="120" height="40" rx="8"/><text class="ink" x="100" y="244" text-anchor="middle">家人的 agent</text>
-<rect class="box" x="240" y="155" width="112" height="50" rx="8"/><text class="ink" x="296" y="184" text-anchor="middle">一台机器</text>
-<text class="quiet" x="24" y="290" font-size="11.5">每个 agent 各配一遍地址、账号、密钥和网络</text>
-<g class="ln"><path d="M536 120L584 138" marker-end="url(#arrow)"/><path d="M536 180L584 150" marker-end="url(#arrow)"/><path d="M536 240L584 162" marker-end="url(#arrow)"/><path d="M652 175V215" marker-end="url(#arrow)"/></g>
-<rect class="box" x="416" y="100" width="120" height="40" rx="8"/><text class="ink" x="476" y="124" text-anchor="middle">Claude</text><rect class="box" x="416" y="160" width="120" height="40" rx="8"/><text class="ink" x="476" y="184" text-anchor="middle">ChatGPT</text><rect class="box" x="416" y="220" width="120" height="40" rx="8"/><text class="ink" x="476" y="244" text-anchor="middle">家人的 agent</text>
-<rect class="acc" x="584" y="125" width="136" height="50" rx="8"/><text class="ink" x="652" y="154" text-anchor="middle" font-weight="600">Machine Space</text>
-<text class="quiet" x="660" y="200" font-size="11.5">connector</text>
-<rect class="box" x="596" y="215" width="112" height="44" rx="8"/><text class="ink" x="652" y="241" text-anchor="middle">一台机器</text>
-<text class="quiet" x="404" y="290" font-size="11.5">机器只配一次；加入 space 的人和 agent 直接可用</text>
+<defs><marker id="g-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="ghead" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="bg" width="960" height="456"/>
+<rect class="panel" x="16" y="16" width="456" height="424" rx="18"/>
+<rect class="panel" x="488" y="16" width="456" height="424" rx="18"/>
+<text class="ink" x="40" y="54" font-size="18" font-weight="700">以前</text>
+<text class="quiet" x="40" y="77" font-size="13">每个 agent 各配一遍 SSH</text>
+<text class="ink" x="512" y="54" font-size="18" font-weight="700">Machine Space</text>
+<text class="quiet" x="512" y="77" font-size="13">配对一次，共享 space 即可</text>
+<path class="bad" d="M190 132L320 188"/><path class="bad" d="M190 208H320"/><path class="bad" d="M190 284L320 228"/>
+<g><rect class="sshbg" x="233" y="150" width="44" height="20" rx="10"/><text class="sshtx" x="255" y="164" text-anchor="middle" font-size="11" font-weight="700">SSH</text></g><g><rect class="sshbg" x="233" y="198" width="44" height="20" rx="10"/><text class="sshtx" x="255" y="212" text-anchor="middle" font-size="11" font-weight="700">SSH</text></g><g><rect class="sshbg" x="233" y="246" width="44" height="20" rx="10"/><text class="sshtx" x="255" y="260" text-anchor="middle" font-size="11" font-weight="700">SSH</text></g>
+<g><rect class="chip" x="40" y="110" width="150" height="44" rx="22"/><circle cx="62" cy="132" r="12" fill="#d97757"/><text x="62" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">C</text><text class="ink" x="82" y="136.5" font-size="13.5" font-weight="500">Claude</text></g><g><rect class="chip" x="40" y="186" width="150" height="44" rx="22"/><circle cx="62" cy="208" r="12" fill="#10a37f"/><text x="62" y="212.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">G</text><text class="ink" x="82" y="212.5" font-size="13.5" font-weight="500">ChatGPT</text></g><g><rect class="chip" x="40" y="262" width="150" height="44" rx="22"/><circle cx="62" cy="284" r="12" fill="#8b5cf6"/><text x="62" y="288.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">家</text><text class="ink" x="82" y="288.5" font-size="13.5" font-weight="500">家人的 agent</text></g>
+<g><rect class="screen" x="320" y="166" width="128" height="84" rx="10"/><rect class="stand" x="376" y="250" width="16" height="12"/><rect class="stand" x="354" y="262" width="60" height="6" rx="3"/><text class="ink" x="384" y="213" text-anchor="middle" font-size="13.5" font-weight="600">一台机器</text></g>
+<circle cx="49" cy="357.5" r="9" class="badbg"/><path d="M45.5 354l7 7M52.5 354l-7 7" class="badmark"/><text class="ink2" x="68" y="362" font-size="13">配置 × 3，每加一个人再来一遍</text><circle cx="49" cy="387.5" r="9" class="badbg"/><path d="M45.5 384l7 7M52.5 384l-7 7" class="badmark"/><text class="ink2" x="68" y="392" font-size="13">要开端口或配 VPN</text><circle cx="49" cy="417.5" r="9" class="badbg"/><path d="M45.5 414l7 7M52.5 414l-7 7" class="badmark"/><text class="ink2" x="68" y="422" font-size="13">拿到的是完整 shell</text>
+<path class="good" d="M662 132L706 148" marker-end="url(#g-arrow)"/><path class="good" d="M662 208L706 162" marker-end="url(#g-arrow)"/><path class="good" d="M662 284L706 176" marker-end="url(#g-arrow)"/>
+<g><rect class="chip" x="512" y="110" width="150" height="44" rx="22"/><circle cx="534" cy="132" r="12" fill="#d97757"/><text x="534" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">C</text><text class="ink" x="554" y="136.5" font-size="13.5" font-weight="500">Claude</text></g><g><rect class="chip" x="512" y="186" width="150" height="44" rx="22"/><circle cx="534" cy="208" r="12" fill="#10a37f"/><text x="534" y="212.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">G</text><text class="ink" x="554" y="212.5" font-size="13.5" font-weight="500">ChatGPT</text></g><g><rect class="chip" x="512" y="262" width="150" height="44" rx="22"/><circle cx="534" cy="284" r="12" fill="#8b5cf6"/><text x="534" y="288.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">家</text><text class="ink" x="554" y="288.5" font-size="13.5" font-weight="500">家人的 agent</text></g>
+<rect class="hub" x="708" y="124" width="140" height="64" rx="14"/>
+<text x="778" y="153" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Machine Space</text>
+<text class="hubsub" x="778" y="172" text-anchor="middle" font-size="11.5">MCP</text>
+<path class="good" d="M778 188V228"/>
+<text class="quiet" x="788" y="213" font-size="11.5">WebSocket</text>
+<g><rect class="screen" x="694" y="228" width="168" height="92" rx="10"/><rect class="stand" x="770" y="320" width="16" height="12"/><rect class="stand" x="748" y="332" width="60" height="6" rx="3"/><text class="ink" x="778" y="252" text-anchor="middle" font-size="13" font-weight="600">一台机器</text><rect class="dash" x="706" y="264" width="144" height="42" rx="6"/><text class="quiet" x="778" y="289" text-anchor="middle" font-size="11.5">容器 /workspace</text></g>
+<circle cx="521" cy="357.5" r="9" class="okbg"/><path d="M516.5 357.5l3 3l6 -6" class="okmark"/><text class="ink2" x="540" y="362" font-size="13">配对一次，加人只需邀请进 space</text><circle cx="521" cy="387.5" r="9" class="okbg"/><path d="M516.5 387.5l3 3l6 -6" class="okmark"/><text class="ink2" x="540" y="392" font-size="13">机器主动连出，无需开端口</text><circle cx="521" cy="417.5" r="9" class="okbg"/><path d="M516.5 417.5l3 3l6 -6" class="okmark"/><text class="ink2" x="540" y="422" font-size="13">命令跑在隔离容器里</text>
 </svg>
