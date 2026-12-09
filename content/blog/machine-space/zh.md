@@ -1,43 +1,44 @@
 ---
-title: Machine Space：让多个 Agent 共用一台机器
+title: Machine Space：一个 space，共享我所有的机器
 date: 2026-12-08
 cover: /blog/machine-space/cover-zh.png
-summary: 很多 AI agent 已经支持 SSH remote，但每个都要单独配置。Machine Space 把共享机器收敛到一个 space 里，通过共享 space 来复用。
+summary: 我想用一个 agent 遥控家里的 Windows GPU 机器和 MacBook Pro，国内的朋友也想用他自己的 agent 来用，但他不在我的局域网里。Machine Space 把机器收敛到一个 space，共享 space 就能共享机器。
 ---
 
-## Agent 不缺能力，缺的是一台大家都能用的机器
+## 我为什么要做 Machine Space
 
-今天的 AI agent 已经不只会聊天。Claude、ChatGPT、各种编程 agent 都能跑命令、改代码、跑测试，很多还支持通过 SSH remote 去操作另一台机器。
+起因是我自己的两个需求。
 
-能力有了，新的问题随之出现：当你手上有好几个 agent，家里或团队里还有好几个人在用各自的 agent 时，**机器怎么共享？** [Agent Space](https://agentspace.littlelittlecloud.com) 里的 Machine Space 就是为回答这个问题而做的。
+我家里有两台电脑：一台带 GPU 的 Windows 台式机，一台 MacBook Pro。跑模型、训练用 Windows，日常开发用 Mac。我希望**只用一个 agent，就能同时遥控这两台机器**：在同一段对话里，让它去 Windows 上跑个 GPU 任务，再回到 Mac 上改代码，而不是两边各开一套工具、各配一遍。
 
-## 问题：每个 agent 都要单独配一遍 SSH
+另一个需求来自一位在国内的朋友。他也想用我的机器，而且想用**他自己的 agent**。问题是，我的机器不在他的局域网里，常规的 SSH 共享方式在他那里根本走不通。
 
-SSH remote 本身很好用，麻烦在于它是「一个 agent 对一台机器」的点对点设置。agent 越多、人越多，配置就成倍增加。
+这两个需求，现有的工具都满足得不太好。Machine Space 就是为它们而做的，它是 [Agent Space](https://agentspace.littlelittlecloud.com) 里的一种 space。
 
-- **重复配置**：Claude Desktop、Claude Code、ChatGPT、Cursor……每个工具的 remote 配置方式都不一样，同一台机器要配 N 遍。
-- **换人就要重来**：家人或同事想让自己的 agent 也用这台机器，就得再发一次地址、账号和密钥，再教一遍怎么配。
-- **网络门槛**：家里或办公室的机器通常在 NAT 后面，要开端口、配内网穿透或 VPN，agent 才连得上。
-- **权限太大**：SSH 给的是一个完整的 shell。agent 一旦拿到，就能看到整台机器的文件和凭据，很难只给它「刚好够用」的权限。
-- **没有记录**：谁的 agent 在什么时候跑了什么命令、任务跑完没有，分散在各自的会话里，别人看不到。
+## 问题：SSH 是点对点的，跨不出局域网
 
-结果是：机器明明只有一台，却被拆成了 N 份互不相通的配置。
+现在很多 AI agent 都支持 SSH remote，能力上已经够了。麻烦在于 SSH 是「一个 agent 对一台机器」的点对点设置，放到我的场景里，问题一个接一个：
 
-## 想法：把共享机器收敛到一个 space 里
+- **两台机器，每个 agent 各配一遍**：Windows 要单独装好 OpenSSH 服务端，Mac 也要配；每换或者每加一个 agent 工具，又得把两台机器的地址、账号和密钥重新配一遍。
+- **朋友连不进来**：我的机器在家里的 NAT 后面，朋友在另一个城市、另一个网络里。要让他的 agent 用 SSH 连上，就得开端口、配内网穿透或者组 VPN，每一项都麻烦，也都会把机器暴露得更多。
+- **交出去的权限太大**：就算连上了，SSH 给他的 agent 的是一个完整的 shell，能看到整台机器的文件和凭据。我只想让它在一个文件夹里干活，SSH 却很难只给这么多。
+- **彼此看不到对方在做什么**：谁的 agent 在哪台机器上跑了什么、长任务跑完没有，都散落在各自的会话里。
 
-Machine Space 换了一个角度：**不再让每个 agent 各自去连机器，而是把机器放进一个 space，再共享这个 space。**
+## 想法：把机器收敛到一个 space，共享这个 space
 
-Agent Space 本来就是「多人通过各自的 agent 使用同一份数据」的平台：每个 space 有成员、角色和一个 MCP 地址，任何支持 MCP 的 agent 连上就能用。Machine Space 把「一台电脑」也变成了 space 里的一种资源。
+Machine Space 换了一个角度：**不再让每个 agent 各自去连每台机器，而是把机器都放进一个 space，再把这个 space 共享出去。**
 
-![以前每个 agent 各配一遍 SSH；现在机器只配一次，加入 space 的人和 agent 直接可用](/blog/machine-space/diagram-zh.svg)
+Agent Space 本来就是「多人通过各自的 agent 使用同一份数据」的平台：每个 space 有成员、角色和一个 MCP 地址，任何支持 MCP 的 agent 连上就能用。Machine Space 把「一台电脑」也变成了 space 里的一种资源，一个 space 可以放好几台。
 
-这样一来，配置的复杂度从「agent 数 × 机器数」降到了「机器只配一次」：
+![以前：我的 agent 要对两台机器各配一遍 SSH，朋友不在局域网里连不进来；用 Machine Space：两台机器放进一个 space，我和朋友都用自己的 agent 直接使用](/blog/machine-space/diagram-zh.svg)
 
-1. 机器的主人在自己电脑上配对一次。
-2. 想让谁用，就邀请谁加入这个 space，或者分享 space。
-3. 成员把 space 的 MCP 地址接到自己常用的 agent 上，就能在这台机器上跑命令。
+落到我的场景里就是：
 
-换 agent、加新成员、换一台机器，都只是 space 层面的一次操作，不需要再碰 SSH。
+1. 我在 Windows 和 Mac 上各运行一次配对命令，两台机器就都进了同一个 space。
+2. 我把 space 的 MCP 地址接到自己的 agent 上，一个 agent 就能看到并使用两台机器。
+3. 我把朋友邀请进这个 space，他把同一个 MCP 地址接到他自己的 agent 上，不管他在哪个网络里，都能直接用。
+
+之后换 agent、再加一个人、再加一台机器，都只是 space 层面的一次操作，不需要再碰 SSH。
 
 ## 怎么做到的
 
@@ -49,7 +50,7 @@ npx --yes github:LittleLittleCloud/agent-space pair <CODE> --server https://agen
 
 它会把配对码换成机器密钥，构建工作镜像，并装成一个随登录启动的用户级服务（macOS 用 launchd，Linux 用 systemd，Windows 用启动项），不需要管理员权限。前提是装好 Docker 和 Node 22+。
 
-**由机器主动连出去，不用开端口。** 电脑上的 connector 主动和云端保持一条 WebSocket 连接，agent 的调用经由 space 转发过来。家里的电脑在 NAT 后面也没关系，不需要公网 IP、端口转发或 VPN。空闲时连接处于休眠状态，几乎没有成本。
+**由机器主动连出去，不用开端口。** 电脑上的 connector 主动和云端保持一条 WebSocket 连接，agent 的调用经由 space 转发过来。这正是朋友能连进来的原因：我家的电脑在 NAT 后面也没关系，不需要公网 IP、端口转发或 VPN，他在哪个网络都一样。空闲时连接处于休眠状态，几乎没有成本。
 
 **所有 agent 用同一套工具：**
 
@@ -73,10 +74,10 @@ npx --yes github:LittleLittleCloud/agent-space pair <CODE> --server https://agen
 - **按角色授权**：viewer 只能查看状态，member 才能跑命令，重启关机这类电源操作只有 owner 能做。每次调用都会重新检查角色。
 - **宿主机不执行 space 的命令**：除了固定的几个电源操作，space 里的任何内容都不会直接在宿主机上运行。
 
-需要 GPU 的机器也可以打开 GPU 设置，容器会以 `--gpus all` 启动，直接使用宿主机的显卡。
+我的 Windows 机器打开了 GPU 设置，容器会以 `--gpus all` 启动，agent 跑的任务可以直接用上那块显卡。
 
 ## 结语
 
-SSH remote 解决的是「一个 agent 怎么连上一台机器」，Machine Space 想解决的是「一群人和一群 agent 怎么共用一台机器」。答案是把机器收敛到一个 space：配对一次，然后像分享一个文件夹一样分享它。
+SSH remote 解决的是「一个 agent 怎么连上一台机器」。我想要的是「一个 agent 管我所有的机器，朋友也能用他自己的 agent 来用，不管他在哪」。Machine Space 的答案是把机器收敛到一个 space：每台机器配对一次，然后像分享一个文件夹一样分享这个 space。
 
-想试试的话：在 [Agent Space](https://agentspace.littlelittlecloud.com) 创建一个「共享电脑」类型的 space，按页面提示在你的电脑上运行配对命令，再把 space 的 MCP 地址接到你常用的 agent 上即可。
+想试试的话：在 [Agent Space](https://agentspace.littlelittlecloud.com) 创建一个「共享电脑」类型的 space，按页面提示在每台电脑上运行配对命令，再把 space 的 MCP 地址接到你常用的 agent 上；想和谁共享，就邀请谁加入这个 space。
