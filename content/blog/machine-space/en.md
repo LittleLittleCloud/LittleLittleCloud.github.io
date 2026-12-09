@@ -11,7 +11,7 @@ I have two computers at home. A Windows desktop with a GPU that I use for runnin
 
 What I wanted was simple: open one agent and use both machines. In the same conversation, have it kick off a GPU job on Windows, then come back to the Mac and edit some code. I didn't want a separate tool and a separate setup for each machine.
 
-Then a friend in China asked if they could use my machines too, with their own agent. My machines are on my home network and they're in China, so the usual way of sharing over SSH just doesn't work for them.
+Then a friend in China asked if they could use my machines too, with their own agent. My machines are on my home network and they're in China, so the usual way of sharing over SSH just doesn't work for them. I'm happy to let them use my machines because we're close and I trust them completely. I even know their Alipay password.
 
 I looked around, didn't find anything that handled both well, and ended up building Machine Space. It's a space type in [Agent Space](https://agentspace.littlelittlecloud.com).
 
@@ -37,8 +37,6 @@ Here's how I use it:
 1. I ran the pairing command once on the Windows box and once on the Mac. Both machines are now in the same space.
 2. I plugged the space's MCP endpoint into my agent, and that one agent can see and use both machines.
 3. I added my friend to the space. They plugged the same MCP endpoint into their own agent, and it works from wherever they are.
-
-Switching agents, adding a person or adding a machine is now a few clicks in the space. No more SSH.
 
 ## How to set it up
 
@@ -82,4 +80,4 @@ SSH is about one agent reaching one machine. I wanted one agent for all my machi
 
 To try it, create a "shared computer" space on [Agent Space](https://agentspace.littlelittlecloud.com), run the pairing command from the page on each computer, and plug the space's MCP endpoint into the agent you use. Want someone else to use it? Add them to the space.
 
-> **A note before you sign up:** Agent Space is a side project I run on my own dime, and it's free to try for now. There's no SLA, no promise it stays up, and no promise your data won't get lost. If usage gets heavy, I may add limits, start charging, or turn some features off. Please try it and tell me what you think, but don't run production work on it or point big automated jobs at it. If you need more than casual use, [message me on X](https://x.com/bigmiao6).
+> **One more thing:** Agent Space is a side project of mine. There's no SLA and no promise it stays up. Feedback is welcome: email me at [xiaoyun@littlelittlecloud.com](mailto:xiaoyun@littlelittlecloud.com).
