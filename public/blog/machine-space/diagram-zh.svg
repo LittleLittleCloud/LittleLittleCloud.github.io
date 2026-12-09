@@ -22,9 +22,9 @@
 <rect class="panel" x="16" y="16" width="456" height="424" rx="18"/>
 <rect class="panel" x="488" y="16" width="456" height="424" rx="18"/>
 <text class="ink" x="40" y="54" font-size="18" font-weight="700">以前</text>
-<text class="quiet" x="40" y="77" font-size="13">SSH 点对点，跨不出局域网</text>
+<text class="quiet" x="40" y="77" font-size="13">SSH 一次连一台，还出不了局域网</text>
 <text class="ink" x="512" y="54" font-size="18" font-weight="700">Machine Space</text>
-<text class="quiet" x="512" y="77" font-size="13">两台机器放进一个 space，共享 space 即可</text>
+<text class="quiet" x="512" y="77" font-size="13">两台机器放进同一个 space，大家都连它</text>
 <rect class="lan" x="272" y="98" width="184" height="236" rx="14"/>
 <text class="quiet" x="286" y="119" font-size="11.5" font-weight="600">家里的局域网</text>
 <path class="bad" d="M190 150L289 162"/><path class="bad" d="M190 150L302 258"/>

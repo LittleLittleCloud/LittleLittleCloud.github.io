@@ -35,13 +35,13 @@ const ORDER: Record<Lang, string[]> = {
   en: ["x", "linkedin", "hn", "reddit", "facebook"],
 };
 
-const TEXT: Record<Lang, { heading: string; copy: string; copied: string; more: string }> = {
-  zh: { heading: "分享这篇文章", copy: "复制链接", copied: "已复制", more: "更多" },
-  en: { heading: "Share this post", copy: "Copy link", copied: "Copied", more: "More" },
+const TEXT: Record<Lang, { heading: string; label: string; copy: string; copied: string; more: string }> = {
+  zh: { heading: "分享这篇文章", label: "分享到", copy: "复制链接", copied: "已复制", more: "更多" },
+  en: { heading: "Share this post", label: "Share", copy: "Copy link", copied: "Copied", more: "More" },
 };
 
 const pill =
-  "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white";
+  "inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white";
 
 type ShareButtonsProps = { url: string; title: string; summary?: string; lang: Lang };
 
@@ -78,9 +78,9 @@ export const ShareButtons: React.FC<ShareButtonsProps> = ({ url, title, summary,
   };
 
   return (
-    <section aria-label={t.heading} className="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t.heading}</h2>
-      <div className="mt-3 flex flex-wrap gap-2">
+    <section aria-label={t.heading} className="mt-5 border-b border-slate-200 pb-6 dark:border-slate-800">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-sm font-medium text-slate-500 dark:text-slate-400">{t.label}</span>
         {ORDER[lang].map((id) => {
           const target = TARGETS[id];
           const Icon = target.icon;

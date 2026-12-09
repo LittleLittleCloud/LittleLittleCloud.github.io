@@ -2,82 +2,82 @@
 title: "Machine Space: one space for all my machines"
 date: 2026-12-08
 cover: /blog/machine-space/cover-en.png
-summary: I wanted one agent to drive both my Windows GPU desktop and my MacBook Pro, and a friend in China wanted to use them through their own agent from outside my LAN. Machine Space puts the machines into one space, so sharing the space shares the machines.
+summary: I wanted one agent to work on both my Windows desktop and my MacBook Pro, and a friend in China wanted to use them through their own agent. So I built Machine Space. Put the machines in a space, and sharing the space shares the machines.
 ---
 
-## Why I built Machine Space
+## Why I built this
 
-It started with two things I wanted for myself.
+I have two computers at home. A Windows desktop with a GPU that I use for running models, and a MacBook Pro I write code on.
 
-I have two computers at home: a Windows desktop with a GPU, and a MacBook Pro. The Windows box runs models and training; the Mac is where I write code. I wanted **one agent that can drive both machines**: in the same conversation, run a GPU job on Windows, then go back to the Mac and edit code, without a separate tool and a separate setup for each.
+What I wanted was simple: open one agent and use both machines. In the same conversation, have it kick off a GPU job on Windows, then come back to the Mac and edit some code. I didn't want a separate tool and a separate setup for each machine.
 
-The second came from a friend in China. They wanted to use my machines too, through **their own agent**. But my machines are not on their local network, so the usual way of sharing over SSH simply doesn't work for them.
+Then a friend in China asked if they could use my machines too, with their own agent. My machines are on my home network and they're in China, so the usual way of sharing over SSH just doesn't work for them.
 
-Existing tools didn't handle either case well. Machine Space, a space type in [Agent Space](https://agentspace.littlelittlecloud.com), is built for both.
+I looked around, didn't find anything that handled both well, and ended up building Machine Space. It's a space type in [Agent Space](https://agentspace.littlelittlecloud.com).
 
-## The problem: SSH is point to point and stays inside the LAN
+## What's annoying about SSH
 
-Plenty of AI agents can already work over SSH remote, so capability isn't the issue. The issue is that SSH is a point-to-point setup, one agent to one machine, and in my situation that breaks down quickly:
+Plenty of AI agents can drive a remote machine over SSH now. But SSH is one agent to one machine, and for me that got old fast:
 
-- **Two machines, set up again for every agent**: every agent tool I add or switch to needs both machines' hosts, accounts and keys all over again.
-- **My friend can't get in**: my machines sit behind NAT at home, and my friend is in another city on another network. Getting their agent in over SSH means opening ports, setting up a tunnel or running a VPN. Each is a chore, and each exposes the machines more.
-- **Too much access once connected**: even then, SSH hands their agent a full shell that sees every file and credential on the machine. I only want it working in one folder, and SSH makes that hard.
-- **Nobody sees what the others are doing**: which agent ran what on which machine, and whether a long job finished, stays inside each person's own session.
+- Every agent needs setting up for both machines. Switch agent tools, or add one, and I'm typing in hosts, accounts and keys for both machines again.
+- My friend can't get in. My computers sit behind NAT at home and my friend is on a different network. Getting them in over SSH means opening ports, a tunnel or a VPN. All a hassle, and all of them expose the machines more.
+- It gives away too much. Even once they're in, SSH hands over a full shell that can see every file and key on the machine. I really only want their agent working in one folder.
+- Nobody can see what's going on. Which agent ran what on which machine, and whether it finished, only shows up in each person's own chat.
 
-## The idea: put the machines into one space and share the space
+## What I did: put the machines in a space
 
-Machine Space looks at it the other way round: **instead of every agent connecting to every machine, put the machines into a space and share the space.**
+Agent Space is already built for a few people using the same data through their own agents. Each space has members, roles and an MCP endpoint, and any agent that speaks MCP can plug into it. Machine Space lets a space hold computers too, and one space can hold several.
 
-Agent Space is already a place where several people use the same data through their own agents. Every space has members, roles and an MCP endpoint, and any agent that speaks MCP can connect to it. Machine Space makes a computer one more thing a space can hold, and one space can hold several.
+So agents don't have to connect to each machine on their own anymore. Everyone connects to the same space.
 
 ![Before: my agent needs SSH set up for each machine, and my friend, outside my LAN, can't get in. With Machine Space: both machines are in one space, and my friend and I each use our own agent](/blog/machine-space/diagram-en.svg)
 
-In my case that means:
+Here's how I use it:
 
-1. I run the pairing command once on the Windows box and once on the Mac, and both machines are in the same space.
-2. I connect the space's MCP endpoint to my agent, and that one agent sees and uses both machines.
-3. I invite my friend to the space. They connect the same MCP endpoint to their own agent and can use the machines from whatever network they are on.
+1. I ran the pairing command once on the Windows box and once on the Mac. Both machines are now in the same space.
+2. I plugged the space's MCP endpoint into my agent, and that one agent can see and use both machines.
+3. I added my friend to the space. They plugged the same MCP endpoint into their own agent, and it works from wherever they are.
 
-From then on, switching agents, adding a person or adding a machine is a change to the space. Nobody touches SSH.
+Switching agents, adding a person or adding a machine is now a few clicks in the space. No more SSH.
 
-## How it works
+## How to set it up
 
-**Pairing is one command.** On the space page the owner adds a computer and gets a one-time pairing code, valid for 10 minutes, then runs this on the computer:
+**Pairing is one command.** Add a computer on the space page and you get a pairing code that works once, for 10 minutes. Then run this on that computer:
 
 ```bash
 npx --yes github:LittleLittleCloud/agent-space pair <CODE> --server https://agentspace.littlelittlecloud.com
 ```
 
-It trades the code for a machine secret, builds the work image and installs a per-user service that starts at login (launchd on macOS, systemd on Linux, a startup item on Windows). No admin rights needed. It requires Docker and Node 22+.
+It swaps the code for a machine secret, builds the work image, and installs a service that starts when you log in (launchd on macOS, systemd on Linux, a startup item on Windows). No admin rights needed. You'll need Docker and Node 22 or newer.
 
-**The machine dials out, so no ports to open.** The connector on the computer keeps a WebSocket open to the cloud, and agent calls reach it through the space. This is what lets my friend in: my computers can sit behind NAT at home with no public IP, port forwarding or VPN, and it makes no difference which network they are on. An idle connection hibernates and costs next to nothing.
+**No ports to open.** The connector on the computer connects out to the cloud and keeps a WebSocket open, and agent requests come in through the space. So it's fine that my computers are behind NAT: no public IP, port forwarding or VPN, and my friend can use them from anywhere. When nobody's using it, the connection hibernates and costs next to nothing.
 
 **Every agent gets the same tools:**
 
-| Tool | Minimum role | What it does |
+| Tool | Who can use it | What it does |
 | --- | --- | --- |
-| `status` | viewer | which machines exist, whether they are online, their load and running jobs |
-| `exec` | member | run a bash command; returns the output if it ends within 30 s, otherwise it continues as a background job |
-| `exec_output` | member | read a background job's output |
-| `exec_kill` | member | stop a job |
-| `power` | owner | reboot, shut down, sleep or lock the machine (needs confirmation) |
+| `status` | viewer and up | see which machines there are, whether they're online, how busy they are and what's running |
+| `exec` | member and up | run a bash command. If it finishes within 30 seconds you get the output, otherwise it moves to the background |
+| `exec_output` | member and up | read a background job's output |
+| `exec_kill` | member and up | stop a job |
+| `power` | owner | reboot, shut down, sleep or lock, after confirming |
 
-**Everyone sees long-running jobs.** When a background job ends, the space notifies every member. Each machine runs at most 4 jobs at once, finished jobs are kept for 7 days, and the space's activity log records who ran what and when.
+**Everyone sees background jobs.** Long jobs move to the background, and when one finishes the space tells everyone. Each machine runs up to 4 jobs at a time, finished jobs stick around for 7 days, and the space's activity feed shows who ran what and when.
 
-## Shared, without handing over the whole machine
+## What other people's agents can touch
 
-The worry with letting someone else's agent onto your computer is losing control of access. Machine Space runs agent commands inside a hardened container, never directly on your system.
+When someone else's agent is on my computer, what I care about most is what it can reach. In Machine Space, agent commands run inside a locked-down container.
 
-- **An isolated work container**: Ubuntu 24.04 with git, Python, Node, ripgrep and other common tools. Read-only root filesystem, non-root user, no capabilities, and limits on memory, CPU and processes.
-- **One folder, by default**: the container mounts only `~/AgentSpace/<name>` (`/workspace` inside it). The owner can share more folders with `share` on the computer itself. They are read-only unless `--write` is given. The home folder, whole drives and credential folders such as `~/.ssh` and `~/.aws` are refused.
-- **Sharing is decided on the computer**: which folders agents can see is set only on that computer. Nobody in the space can change it.
-- **Access by role**: viewers can only check status, members can run commands, and only the owner can reboot or shut down. The role is checked again on every call.
-- **Nothing from the space runs on the host**: apart from a fixed set of power actions, nothing from the space runs directly on the host.
+- The container is Ubuntu 24.04 with git, Python, Node, ripgrep and the other usual tools. The root filesystem is read-only, it doesn't run as root, it has no extra privileges, and memory, CPU and process count are capped.
+- By default it sees one folder: `~/AgentSpace/<name>`, which is `/workspace` inside. To give it more, run `share` on the computer. Shared folders are read-only unless you add `--write`. Your home folder, whole drives, and key folders like `~/.ssh` and `~/.aws` can't be shared.
+- Which folders are shared can only be set on that computer. Nobody in the space can change it.
+- Roles decide what you can do: viewers can only check status, members can run commands, and only the owner can reboot or shut down. The role is checked on every call.
+- Apart from those few power actions, nothing from the space runs directly on my computer.
 
-My Windows box has the GPU setting turned on, so its container starts with `--gpus all` and agent jobs can use the graphics card directly.
+My Windows box has the GPU option on, so its container starts with `--gpus all` and agent jobs can use the graphics card.
 
-## Wrapping up
+## That's it
 
-SSH remote answers "how does one agent reach one machine". What I wanted was "one agent for all my machines, and a friend using their own agent from wherever they are". Machine Space answers that by putting the machines into a space: pair each machine once, then share the space the way you would share a folder.
+SSH is about one agent reaching one machine. I wanted one agent for all my machines, and a friend who can use them with their own agent from anywhere. That's what Machine Space does: pair each machine once, then share the space like you'd share a folder.
 
-To try it, create a "shared computer" space on [Agent Space](https://agentspace.littlelittlecloud.com), run the pairing command shown on the page on each computer, and connect the space's MCP endpoint to the agent you use. To share it, invite people to the space.
+To try it, create a "shared computer" space on [Agent Space](https://agentspace.littlelittlecloud.com), run the pairing command from the page on each computer, and plug the space's MCP endpoint into the agent you use. Want someone else to use it? Add them to the space.

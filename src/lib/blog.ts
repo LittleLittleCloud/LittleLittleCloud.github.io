@@ -62,18 +62,15 @@ export function getPostPaths(): { slug: string; lang: Lang }[] {
   return slugs().flatMap((slug) => langsOf(slug).map((lang) => ({ slug, lang })));
 }
 
-/** One entry per post, newest first, with every language it is available in. */
-export function getPostList(): (PostMeta & { langs: Lang[] })[] {
-  return slugs()
-    .map((slug) => {
-      const langs = langsOf(slug);
-      const { body: _body, ...meta } = getPost(slug, langs[0]);
-      return meta;
-    })
-    .sort((a, b) => b.date.localeCompare(a.date));
-}
-
 export function getPostIn(slug: string, lang: Lang): PostMeta {
   const { body: _body, langs: _langs, ...meta } = getPost(slug, lang);
   return meta;
+}
+
+/** Posts written in one language, newest first. */
+export function getPostsIn(lang: Lang): PostMeta[] {
+  return slugs()
+    .filter((slug) => langsOf(slug).includes(lang))
+    .map((slug) => getPostIn(slug, lang))
+    .sort((a, b) => b.date.localeCompare(a.date));
 }

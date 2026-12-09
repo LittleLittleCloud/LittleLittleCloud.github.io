@@ -1,11 +1,10 @@
 import Head from "next/head";
-import Link from "next/link";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { BlogLayout } from "@/components/blog-layout";
 import { Markdown } from "@/components/markdown";
 import { ShareButtons } from "@/components/share-buttons";
 import { getPost, getPostPaths, type Post } from "@/lib/blog";
-import { HTML_LANG, isLang, LANG_LABEL } from "@/lib/blog-langs";
+import { BLOG_TEXT, HTML_LANG, isLang, type Lang } from "@/lib/blog-langs";
 import { profile } from "@/data/profile";
 
 const TWITTER_HANDLE = profile.contacts.find((c) => c.kind === "twitter")?.handle;
@@ -27,10 +26,11 @@ export const getStaticProps: GetStaticProps<PostPageProps> = async ({ params }) 
 
 export default function PostPage({ post }: PostPageProps) {
   const url = `${SITE_URL}/blog/${post.lang}/${post.slug}`;
-  const htmlLang = HTML_LANG[post.lang];
+  const t = BLOG_TEXT[post.lang];
+  const langHrefs = Object.fromEntries(post.langs.map((l) => [l, `/blog/${l}/${post.slug}`])) as Partial<Record<Lang, string>>;
 
   return (
-    <BlogLayout back={{ href: "/blog", label: "Blog" }}>
+    <BlogLayout lang={post.lang} back={{ href: `/blog/${post.lang}`, label: t.blog }} langHrefs={langHrefs}>
       <Head>
         <title>{post.title}</title>
         <meta name="description" content={post.summary} />
@@ -54,8 +54,8 @@ export default function PostPage({ post }: PostPageProps) {
         <meta name="twitter:description" content={post.summary} />
       </Head>
 
-      <article lang={htmlLang}>
-        <header className="mb-10">
+      <article>
+        <header className="mb-8">
           {post.cover && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -67,42 +67,15 @@ export default function PostPage({ post }: PostPageProps) {
             />
           )}
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">{post.title}</h1>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
-            <time dateTime={post.date} className="tabular-nums">
-              {post.date}
-            </time>
-            {post.langs.length > 1 && (
-              <nav aria-label="Language" className="flex items-center gap-1">
-                {post.langs.map((l) =>
-                  l === post.lang ? (
-                    <span
-                      key={l}
-                      aria-current="true"
-                      className="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-900 dark:bg-slate-800 dark:text-slate-100"
-                    >
-                      {LANG_LABEL[l]}
-                    </span>
-                  ) : (
-                    <Link
-                      key={l}
-                      href={`/blog/${l}/${post.slug}`}
-                      hrefLang={HTML_LANG[l]}
-                      className="rounded-md px-2 py-0.5 font-medium hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
-                    >
-                      {LANG_LABEL[l]}
-                    </Link>
-                  ),
-                )}
-              </nav>
-            )}
-          </div>
+          <time dateTime={post.date} className="mt-4 block text-sm tabular-nums text-slate-500 dark:text-slate-400">
+            {post.date}
+          </time>
+          <ShareButtons url={url} title={post.title} summary={post.summary} lang={post.lang} />
         </header>
 
         <div className="prose prose-slate max-w-none dark:prose-invert prose-headings:tracking-tight prose-img:rounded-xl prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800">
           <Markdown>{post.body}</Markdown>
         </div>
-
-        <ShareButtons url={url} title={post.title} summary={post.summary} lang={post.lang} />
       </article>
     </BlogLayout>
   );
