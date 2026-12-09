@@ -11,7 +11,7 @@ summary: 我想用一个 agent 同时操作家里的 Windows 和 MacBook Pro，�
 
 我想要的很简单：开一个 agent，就能同时用这两台机器。比如在同一段对话里，先让它去 Windows 上跑个 GPU 任务，跑完再回 Mac 上改代码。我不想为每台机器单独开一套工具、各配一遍。
 
-后来国内有个朋友也想用我的机器，而且想用他自己的 agent。可我的机器在我家的局域网里，他在国内，平常那种 SSH 共享的办法在他那儿根本用不了。
+后来国内有个朋友也想用我的机器，而且想用他自己的 agent。可我的机器在我家的局域网里，他在国内，平常那种 SSH 共享的办法在他那儿根本用不了。我愿意让他用，是因为我们关系很近，我完全信得过他，而且我知道他支付宝密码。
 
 这两件事我找了一圈，没找到顺手的工具，就自己做了一个，叫 Machine Space。它是 [Agent Space](https://agentspace.littlelittlecloud.com) 里的一种 space。
 
@@ -37,8 +37,6 @@ Agent Space 本来就是让几个人通过各自的 agent 用同一份数据的�
 1. 在 Windows 和 Mac 上各跑一次配对命令，两台机器就都在同一个 space 里了。
 2. 把这个 space 的 MCP 地址接到我的 agent 上，一个 agent 就能看到、也能用两台机器。
 3. 把朋友拉进这个 space。他把同一个 MCP 地址接到自己的 agent 上就能用，在哪个网络都行。
-
-以后换 agent、多加一个人、再加一台机器，在 space 里点几下就行，SSH 不用再碰。
 
 ## 怎么用
 
@@ -82,4 +80,4 @@ SSH 管的是一个 agent 怎么连上一台机器。我要的是一个 agent �
 
 想试试的话，去 [Agent Space](https://agentspace.littlelittlecloud.com) 建一个「共享电脑」类型的 space，照页面上的提示在每台电脑上跑配对命令，再把 space 的 MCP 地址接到你常用的 agent 上。想给谁用，就把谁拉进来。
 
-> **写在后面**：Agent Space 是我业余做的个人项目，现在免费给大家试用。服务器的钱是我自己出的，没有 SLA，不保证一直在线，也不保证数据不丢。用的人太多或者用量太大的话，我可能会加限制、收费，或者关掉一部分功能。欢迎试用、提意见，但请别拿它当正式的生产环境，也别用来跑大批量的自动化任务。想多用一些的话，直接在 [X 上找我](https://x.com/bigmiao6)聊。
+> **写在后面**：Agent Space 是我的业余项目，没有 SLA，不保证一直在线。欢迎反馈，可以发邮件到 [xiaoyun@littlelittlecloud.com](mailto:xiaoyun@littlelittlecloud.com) 找我。
