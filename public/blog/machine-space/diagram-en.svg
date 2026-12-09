@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="Before, every agent sets up SSH; with Machine Space the machine is set up once" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">
+<style>
+.ink{fill:#0f172a}.quiet{fill:#64748b}.box{fill:none;stroke:#94a3b8;stroke-width:1.25}.ln{fill:none;stroke:#94a3b8;stroke-width:1.25}.rule{stroke:#e2e8f0}
+.bg{fill:#fff}.acc{fill:#2563eb;fill-opacity:.12;stroke:#2563eb;stroke-width:2}.head{fill:#94a3b8}
+@media (prefers-color-scheme: dark){.bg{fill:#0f172a}.ink{fill:#f1f5f9}.quiet{fill:#94a3b8}.box,.ln{stroke:#64748b}.head{fill:#64748b}.rule{stroke:#334155}.acc{fill:#3b82f6;stroke:#60a5fa;fill-opacity:.18}}
+</style>
+<rect class="bg" width="760" height="310"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="ink" x="24" y="30" font-size="15" font-weight="600">From N SSH setups to one shared space</text>
+<line class="rule" x1="380" y1="56" x2="380" y2="296"/>
+<text class="quiet" x="24" y="74" font-weight="600">Before</text>
+<text class="quiet" x="404" y="74" font-weight="600">Machine Space</text>
+<g class="ln"><path d="M160 120L240 165" marker-end="url(#arrow)"/><path d="M160 180H240" marker-end="url(#arrow)"/><path d="M160 240L240 195" marker-end="url(#arrow)"/></g>
+<rect class="box" x="40" y="100" width="120" height="40" rx="8"/><text class="ink" x="100" y="124" text-anchor="middle">Claude</text><rect class="box" x="40" y="160" width="120" height="40" rx="8"/><text class="ink" x="100" y="184" text-anchor="middle">ChatGPT</text><rect class="box" x="40" y="220" width="120" height="40" rx="8"/><text class="ink" x="100" y="244" text-anchor="middle">Family's agent</text>
+<rect class="box" x="240" y="155" width="112" height="50" rx="8"/><text class="ink" x="296" y="184" text-anchor="middle">The machine</text>
+<text class="quiet" x="24" y="290" font-size="11.5">Each agent needs its own host, account, key and network</text>
+<g class="ln"><path d="M536 120L584 138" marker-end="url(#arrow)"/><path d="M536 180L584 150" marker-end="url(#arrow)"/><path d="M536 240L584 162" marker-end="url(#arrow)"/><path d="M652 175V215" marker-end="url(#arrow)"/></g>
+<rect class="box" x="416" y="100" width="120" height="40" rx="8"/><text class="ink" x="476" y="124" text-anchor="middle">Claude</text><rect class="box" x="416" y="160" width="120" height="40" rx="8"/><text class="ink" x="476" y="184" text-anchor="middle">ChatGPT</text><rect class="box" x="416" y="220" width="120" height="40" rx="8"/><text class="ink" x="476" y="244" text-anchor="middle">Family's agent</text>
+<rect class="acc" x="584" y="125" width="136" height="50" rx="8"/><text class="ink" x="652" y="154" text-anchor="middle" font-weight="600">Machine Space</text>
+<text class="quiet" x="660" y="200" font-size="11.5">connector</text>
+<rect class="box" x="596" y="215" width="112" height="44" rx="8"/><text class="ink" x="652" y="241" text-anchor="middle">The machine</text>
+<text class="quiet" x="404" y="290" font-size="11.5">Set up once; everyone in the space can use it</text>
+</svg>

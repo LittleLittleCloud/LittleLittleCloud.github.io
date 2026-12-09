@@ -11,6 +11,7 @@ const navItems: NavItem[] = [
   { name: "Experience", href: "#experience" },
   { name: "Open Source", href: "#projects" },
   { name: "Education", href: "#education" },
+  { name: "Blog", href: "/blog" },
 ];
 
 const Navbar: React.FC<PersonalInformation> = ({ name, resumeUrl }) => {
