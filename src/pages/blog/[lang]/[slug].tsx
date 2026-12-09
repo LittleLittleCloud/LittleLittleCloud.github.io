@@ -3,8 +3,12 @@ import Link from "next/link";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { BlogLayout } from "@/components/blog-layout";
 import { Markdown } from "@/components/markdown";
+import { ShareButtons } from "@/components/share-buttons";
 import { getPost, getPostPaths, type Post } from "@/lib/blog";
 import { HTML_LANG, isLang, LANG_LABEL } from "@/lib/blog-langs";
+import { profile } from "@/data/profile";
+
+const TWITTER_HANDLE = profile.contacts.find((c) => c.kind === "twitter")?.handle;
 
 const SITE_URL = "https://littlelittlecloud.com";
 
@@ -39,6 +43,10 @@ export default function PostPage({ post }: PostPageProps) {
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.summary} />
         <meta property="article:published_time" content={post.date} />
+        <meta name="twitter:card" content="summary" />
+        {TWITTER_HANDLE && <meta name="twitter:site" content={`@${TWITTER_HANDLE}`} />}
+        <meta name="twitter:title" content={post.title} />
+        <meta name="twitter:description" content={post.summary} />
       </Head>
 
       <article lang={htmlLang}>
@@ -78,6 +86,8 @@ export default function PostPage({ post }: PostPageProps) {
         <div className="prose prose-slate max-w-none dark:prose-invert prose-headings:tracking-tight prose-img:rounded-xl prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800">
           <Markdown>{post.body}</Markdown>
         </div>
+
+        <ShareButtons url={url} title={post.title} summary={post.summary} lang={post.lang} />
       </article>
     </BlogLayout>
   );
