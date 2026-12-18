@@ -13,7 +13,7 @@ What I wanted was simple: open one agent and use both machines. In the same conv
 
 Then a friend in China asked if they could use my machines too, with their own agent. My machines are on my home network and they're in China, so the usual way of sharing over SSH just doesn't work for them. I'm happy to let them use my machines because we're close and I trust them completely. I even know their Alipay password.
 
-I looked around, didn't find anything that handled both well, and ended up building Machine Space. It's a space type in [Agent Space](https://agentspace.littlelittlecloud.com).
+I looked around, didn't find anything that handled both well, and ended up building Machine Space. It's built on [Agent Space](https://agentspace.littlelittlecloud.com) and lives at [machine.littlelittlecloud.com](https://machine.littlelittlecloud.com).
 
 ## What's annoying about SSH
 
@@ -43,7 +43,7 @@ Here's how I use it:
 **Pairing is one command.** Add a computer on the space page and you get a pairing code that works once, for 10 minutes. Then run this on that computer:
 
 ```bash
-npx --yes github:LittleLittleCloud/agent-space pair <CODE> --server https://agentspace.littlelittlecloud.com
+npx --yes github:LittleLittleCloud/agent-space pair <CODE> --server https://machine.littlelittlecloud.com
 ```
 
 It swaps the code for a machine secret, builds the work image, and installs a service that starts when you log in (launchd on macOS, systemd on Linux, a startup item on Windows). No admin rights needed. You'll need Docker and Node 22 or newer.
@@ -78,6 +78,6 @@ My Windows box has the GPU option on, so its container starts with `--gpus all` 
 
 SSH is about one agent reaching one machine. I wanted one agent for all my machines, and a friend who can use them with their own agent from anywhere. That's what Machine Space does: pair each machine once, then share the space like you'd share a folder.
 
-To try it, create a "shared computer" space on [Agent Space](https://agentspace.littlelittlecloud.com), run the pairing command from the page on each computer, and plug the space's MCP endpoint into the agent you use. Want someone else to use it? Add them to the space.
+To try it, create a space on [Machine Space](https://machine.littlelittlecloud.com), run the pairing command from the page on each computer, and plug the space's MCP endpoint into the agent you use. Want someone else to use it? Add them to the space.
 
 > **One more thing:** Agent Space is a side project of mine. There's no SLA and no promise it stays up. Feedback is welcome: email me at [xiaoyun@littlelittlecloud.com](mailto:xiaoyun@littlelittlecloud.com).
