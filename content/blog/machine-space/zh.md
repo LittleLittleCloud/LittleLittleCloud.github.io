@@ -13,7 +13,7 @@ summary: 我想用一个 agent 同时操作家里的 Windows 和 MacBook Pro，�
 
 后来国内有个朋友也想用我的机器，而且想用他自己的 agent。可我的机器在我家的局域网里，他在国内，平常那种 SSH 共享的办法在他那儿根本用不了。我愿意让他用，是因为我们关系很近，我完全信得过他，而且我知道他支付宝密码。
 
-这两件事我找了一圈，没找到顺手的工具，就自己做了一个，叫 Machine Space。它是 [Agent Space](https://agentspace.littlelittlecloud.com) 里的一种 space。
+这两件事我找了一圈，没找到顺手的工具，就自己做了一个，叫 Machine Space。它基于 [Agent Space](https://agentspace.littlelittlecloud.com) 搭建，地址是 [machine.littlelittlecloud.com](https://machine.littlelittlecloud.com)。
 
 ## 用 SSH 有什么麻烦
 
@@ -43,7 +43,7 @@ Agent Space 本来就是让几个人通过各自的 agent 用同一份数据的�
 **配对只要一条命令。** 在 space 页面添加一台电脑，会拿到一个配对码，10 分钟内有效，只能用一次。然后在那台电脑上跑：
 
 ```bash
-npx --yes github:LittleLittleCloud/agent-space pair <CODE> --server https://agentspace.littlelittlecloud.com
+npx --yes github:LittleLittleCloud/agent-space pair <CODE> --server https://machine.littlelittlecloud.com
 ```
 
 它会拿配对码换一个机器密钥，构建好工作镜像，再装一个登录后自动启动的服务（macOS 用 launchd，Linux 用 systemd，Windows 放在启动项里），不用管理员权限。电脑上要先装好 Docker 和 Node 22 以上的版本。
@@ -78,6 +78,6 @@ npx --yes github:LittleLittleCloud/agent-space pair <CODE> --server https://agen
 
 SSH 管的是一个 agent 怎么连上一台机器。我要的是一个 agent 管我所有的机器，朋友在哪儿都能用他自己的 agent 来用。Machine Space 就是干这个的：每台机器配对一次，然后像分享文件夹一样，把 space 分享出去就行。
 
-想试试的话，去 [Agent Space](https://agentspace.littlelittlecloud.com) 建一个「共享电脑」类型的 space，照页面上的提示在每台电脑上跑配对命令，再把 space 的 MCP 地址接到你常用的 agent 上。想给谁用，就把谁拉进来。
+想试试的话，去 [Machine Space](https://machine.littlelittlecloud.com) 建一个 space，照页面上的提示在每台电脑上跑配对命令，再把 space 的 MCP 地址接到你常用的 agent 上。想给谁用，就把谁拉进来。
 
 > **写在后面**：Agent Space 是我的业余项目，没有 SLA，不保证一直在线。欢迎反馈，可以发邮件到 [xiaoyun@littlelittlecloud.com](mailto:xiaoyun@littlelittlecloud.com) 找我。

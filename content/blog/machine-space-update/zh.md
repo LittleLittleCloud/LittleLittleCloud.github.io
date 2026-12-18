@@ -16,7 +16,7 @@ summary: 上一篇之后，我在自己的 Windows 和 Mac 上真用了几天，
 现在 connector 是一个单独的小程序，叫 msc，macOS、Windows、Linux 都有，什么运行时都不用装。space 页面上会给一行安装命令，macOS 和 Linux 上是：
 
 ```bash
-curl -fsSL https://agentspace.littlelittlecloud.com/connector/install.sh | sh -s -- pair <CODE> --server https://agentspace.littlelittlecloud.com
+curl -fsSL https://machine.littlelittlecloud.com/connector/install.sh | sh -s -- pair <CODE> --server https://machine.littlelittlecloud.com
 ```
 
 Windows 上是一行 PowerShell，页面上可以直接复制。顺手加了几样东西：
@@ -99,6 +99,6 @@ space 里的 admin 现在可以像 owner 一样管理电脑：添加电脑、生
 
 这一轮改下来，Machine Space 的想法没变：每台电脑配对一次，然后像分享文件夹一样分享 space。变的是两件事：门槛更低了，不用 Node，也可以不用 Docker；边界更清楚了，一台电脑能做什么，只有坐在它前面的人说了算。
 
-已经在用的电脑，运行一次 `msc update` 就能升级；还在用 `npx` 版本的，在 space 页面复制安装命令跑一次。还没试过的话，去 [Agent Space](https://agentspace.littlelittlecloud.com) 建一个「共享电脑」类型的 space 就行。每个版本具体改了什么，可以在 [更新日志](https://agentspace.littlelittlecloud.com/releases) 里看到。
+已经在用的电脑，运行一次 `msc update` 就能升级；还在用 `npx` 版本的，在 space 页面复制安装命令跑一次。还没试过的话，去 [Machine Space](https://machine.littlelittlecloud.com) 建一个 space 就行。每个版本具体改了什么，可以在 [更新日志](https://machine.littlelittlecloud.com/releases) 里看到。
 
 > **写在后面**：Agent Space 是我的业余项目，没有 SLA，不保证一直在线。欢迎反馈，可以发邮件到 [xiaoyun@littlelittlecloud.com](mailto:xiaoyun@littlelittlecloud.com) 找我。

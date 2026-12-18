@@ -16,7 +16,7 @@ Pairing used to mean running `npx`, so the computer needed Node 22 first. That's
 Now the connector is a single small program called msc, for macOS, Windows and Linux, with no runtime to install. The space page gives you a one-line install command. On macOS and Linux it's:
 
 ```bash
-curl -fsSL https://agentspace.littlelittlecloud.com/connector/install.sh | sh -s -- pair <CODE> --server https://agentspace.littlelittlecloud.com
+curl -fsSL https://machine.littlelittlecloud.com/connector/install.sh | sh -s -- pair <CODE> --server https://machine.littlelittlecloud.com
 ```
 
 On Windows it's one line of PowerShell you can copy from the page. A few things came along with it:
@@ -99,6 +99,6 @@ Using it myself turned up plenty I hadn't thought of:
 
 After this round, the idea behind Machine Space is the same: pair each computer once, then share the space like you'd share a folder. Two things changed. It's easier to start, with no Node and optionally no Docker. And the boundary is clearer: what a computer allows is up to the person sitting at it.
 
-If a computer is already connected, run `msc update` there once. If it's still on the `npx` version, run the install command from the space page. And if you haven't tried it yet, create a "shared computer" space on [Agent Space](https://agentspace.littlelittlecloud.com). The details of each version are in the [release notes](https://agentspace.littlelittlecloud.com/releases).
+If a computer is already connected, run `msc update` there once. If it's still on the `npx` version, run the install command from the space page. And if you haven't tried it yet, create a space on [Machine Space](https://machine.littlelittlecloud.com). The details of each version are in the [release notes](https://machine.littlelittlecloud.com/releases).
 
 > **One more thing:** Agent Space is a side project of mine. There's no SLA and no promise it stays up. Feedback is welcome: email me at [xiaoyun@littlelittlecloud.com](mailto:xiaoyun@littlelittlecloud.com).
