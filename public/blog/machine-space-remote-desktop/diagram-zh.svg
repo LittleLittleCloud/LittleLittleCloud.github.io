@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="远程桌面的数据路径：浏览器里的 noVNC 经 WebSocket 连到 Cloudflare 上的 MachineDO，MachineDO 把字节原样转给电脑上的 msc，msc 用 docker exec 接到容器里的 VNC 服务；agent 的 computer 和 browser 工具走同一条控制连接，在同一个桌面上操作。" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">
+<style>
+.bg{fill:#ffffff}.panel{fill:#f8fafc;stroke:#e2e8f0}.box{fill:#fff;stroke:#94a3b8;stroke-width:1.5}.hot{fill:#eff6ff;stroke:#3b82f6;stroke-width:1.75}
+.ink{fill:#0f172a}.ink2{fill:#334155}.quiet{fill:#64748b}.blue{fill:#2563eb}
+.line{fill:none;stroke:#3b82f6;stroke-width:2}.head{fill:#3b82f6}.dash{fill:none;stroke:#8b5cf6;stroke-width:2;stroke-dasharray:6 5}.vhead{fill:#8b5cf6}.violet{fill:#6d28d9}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0b1220}.panel{fill:#111a2e;stroke:#1e293b}.box{fill:#0f172a;stroke:#64748b}.hot{fill:#0c1a33;stroke:#60a5fa}
+.ink{fill:#f1f5f9}.ink2{fill:#cbd5e1}.quiet{fill:#94a3b8}.blue{fill:#60a5fa}
+.line{stroke:#60a5fa}.head{fill:#60a5fa}.dash{stroke:#a78bfa}.vhead{fill:#a78bfa}.violet{fill:#c4b5fd}}
+</style>
+<rect class="bg" width="960" height="400"/>
+<rect class="box" x="20" y="60" width="170" height="130" rx="12"/>
+<text class="quiet" x="105.0" y="46" text-anchor="middle" font-size="14">你的浏览器</text>
+<text class="ink" x="105.0" y="104" text-anchor="middle" font-size="17" font-weight="600">noVNC</text>
+<text class="ink2" x="105.0" y="132" text-anchor="middle" font-size="14" font-weight="400">电脑或手机都行</text>
+<rect class="box" x="270" y="60" width="170" height="130" rx="12"/>
+<text class="quiet" x="355.0" y="46" text-anchor="middle" font-size="14">Cloudflare</text>
+<text class="ink" x="355.0" y="104" text-anchor="middle" font-size="17" font-weight="600">MachineDO</text>
+<text class="ink2" x="355.0" y="132" text-anchor="middle" font-size="14" font-weight="400">只转发字节</text>
+<rect class="box" x="520" y="60" width="170" height="130" rx="12"/>
+<text class="quiet" x="605.0" y="46" text-anchor="middle" font-size="14">你的电脑</text>
+<text class="ink" x="605.0" y="104" text-anchor="middle" font-size="17" font-weight="600">msc</text>
+<text class="ink2" x="605.0" y="132" text-anchor="middle" font-size="14" font-weight="400">主动连出去</text>
+<rect class="hot" x="770" y="60" width="170" height="130" rx="12"/>
+<text class="quiet" x="855.0" y="46" text-anchor="middle" font-size="14">工作容器</text>
+<text class="ink" x="855.0" y="104" text-anchor="middle" font-size="17" font-weight="600">Xvnc 桌面</text>
+<text class="ink2" x="855.0" y="132" text-anchor="middle" font-size="14" font-weight="400">1280×800</text>
+<text class="ink2" x="855.0" y="160" text-anchor="middle" font-size="14" font-weight="400">Chrome · PulseAudio</text>
+<path class="line" d="M194 125.0 H260"/><path class="head" d="M268 125.0 l-10 -6 v12 z"/><path class="head" d="M192 125.0 l10 -6 v12 z"/>
+<text class="blue" x="230.0" y="113.0" text-anchor="middle" font-size="12" font-weight="600">WebSocket</text>
+<path class="line" d="M444 125.0 H510"/><path class="head" d="M518 125.0 l-10 -6 v12 z"/><path class="head" d="M442 125.0 l10 -6 v12 z"/>
+<text class="blue" x="480.0" y="113.0" text-anchor="middle" font-size="12" font-weight="600">WebSocket</text>
+<path class="line" d="M694 125.0 H760"/><path class="head" d="M768 125.0 l-10 -6 v12 z"/><path class="head" d="M692 125.0 l10 -6 v12 z"/>
+<text class="blue" x="730.0" y="113.0" text-anchor="middle" font-size="12" font-weight="600">docker exec</text>
+<text class="quiet" x="230.0" y="212" text-anchor="middle" font-size="11">首字节标频道：画面/声音/控制</text>
+<text class="quiet" x="480.0" y="212" text-anchor="middle" font-size="11">每个会话一条</text>
+<text class="quiet" x="730.0" y="212" text-anchor="middle" font-size="11">socat · parec</text>
+<rect class="panel" x="20" y="290" width="170" height="64" rx="12"/>
+<text class="ink" x="105.0" y="318" text-anchor="middle" font-size="16" font-weight="600">Agent</text>
+<text class="ink2" x="105.0" y="340" text-anchor="middle" font-size="13">computer / browser 工具</text>
+<path class="dash" d="M194 322 H855.0 V230"/><path class="vhead" d="M855.0 220 l-6 10 h12 z"/>
+<text class="violet" x="560.0" y="312" text-anchor="middle" font-size="12" font-weight="600">同一条控制连接</text>
+<text class="violet" x="560.0" y="342" text-anchor="middle" font-size="12">docker exec msc desktop · msc browser（CDP）</text>
+<text class="quiet" x="480.0" y="386" text-anchor="middle" font-size="12">电脑上没有对外开放的端口，VNC 只在容器的 127.0.0.1 上监听</text>
+</svg>
