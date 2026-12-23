@@ -16,19 +16,29 @@ This round adds a remote desktop. Each computer's work container can run a deskt
 
 ## How to use it
 
-### Turn it on at the computer
+### Set it up at the computer
 
-The remote desktop needs the Docker backend and msc 0.23 or later. On the computer:
+> Update (December 23): since msc 0.24 the desktop and the browser don't need turning on; this section describes how it works now.
+
+In container mode (the default), the desktop and Chrome are always there, with no switch to turn on. On the computer:
 
 ```bash
 msc update
-msc set desktop on     # a desktop in the container
-msc set browser on     # optional: a Chrome on that desktop
+msc status     # the Settings line should say container
 ```
 
-Like network and GPU, both switches can only be changed at the computer. Turning them on recreates the container once, which stops jobs running in it. The first time, the computer builds the desktop image, and the browser also downloads Chrome; on a fast connection that's under a minute.
+The first start builds the image with the desktop on the computer, which takes a few minutes. Chrome downloads the first time the agent uses the browser, about 210 MB. After that the remote desktop, `computer` and `browser` all just work.
 
-Once it's on:
+If the computer is in host mode (`msc set mode host`: work happens directly on the computer, with no container), there's no container desktop; `computer` and `browser` use the computer's own screen and ego lite, and each is turned on at the computer with `msc set computer on` and `msc set browser on`.
+
+Since msc 0.27 a computer can also hold more containers. Each is a separate machine in a space, with its own desktop and browser, and can join a different space:
+
+```bash
+msc pair --container --name sandbox-2     # add another container, then pair it
+msc instances                             # list this computer's instances
+```
+
+In container mode:
 
 - The agent's `computer` tool acts on this container desktop, not on your own.
 - The `browser` tool uses the Chrome on that desktop. Its logins live in the container's data volume, so they survive a recreated container.
@@ -84,7 +94,7 @@ Sound is only recorded after someone presses **Sound on**, and nothing is sent w
 **The browser is Chrome for Testing.** It's the build Playwright and Puppeteer download, and it has Linux arm64, so it runs in Docker on Apple Silicon. Google's regular Chrome has no Linux arm64 build, and Ubuntu's Chromium is a snap, which can't run in a container.
 
 - msc downloads a pinned version on your computer and checks it against a checksum; I don't redistribute it.
-- After the download it keeps only the English and Chinese language packs. That's about 460 MB more, only on computers that turn the browser on.
+- After the download it keeps only the English and Chinese language packs, about 460 MB unpacked. It downloads the first time the agent uses the browser, and the containers on one computer share it.
 - The `browser` tool drives it over the DevTools protocol. The container is the sandbox, so Chrome runs with `--no-sandbox`.
 
 **Latency.** I measured it on the preview site, with the browser and the computer in the same place:
@@ -117,6 +127,6 @@ Using it for real turned up a few problems that only show up outside tests:
 
 Machine Space started out running commands for agents, then learned to see the screen and use a browser. Now a person and an agent can look at the same screen and take turns with the same mouse and keyboard. When the agent gets stuck, nobody has to walk over to the computer; opening a link on a phone is enough.
 
-On a computer that's already set up, run `msc update`, then `msc set desktop on` to try it. If you haven't used it yet, create a space at [Machine Space](https://machine.littlelittlecloud.com). What changed in each version is in the [release notes](https://machine.littlelittlecloud.com/releases).
+On a computer that's already set up, run `msc update` to try it; in container mode the desktop is always there. If you haven't used it yet, create a space at [Machine Space](https://machine.littlelittlecloud.com). What changed in each version is in the [release notes](https://machine.littlelittlecloud.com/releases).
 
 > **One more thing:** Agent Space is a side project of mine. There's no SLA and no promise it stays up. Feedback is welcome: email me at [xiaoyun@littlelittlecloud.com](mailto:xiaoyun@littlelittlecloud.com).
