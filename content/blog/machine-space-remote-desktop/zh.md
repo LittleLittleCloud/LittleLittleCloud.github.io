@@ -16,19 +16,29 @@ summary: 现在每台电脑的工作容器里可以开一个桌面，agent 在�
 
 ## 怎么用
 
-### 在电脑上打开
+### 在电脑上准备
 
-远程桌面需要 Docker 后端，msc 0.23 及以上。在电脑上运行：
+> 更新（12 月 23 日）：从 msc 0.24 起，桌面和浏览器不再需要单独打开，下面按新的用法写。
+
+容器模式（默认）下，桌面和 Chrome 一直都在，不用打开任何开关。在电脑上运行：
 
 ```bash
 msc update
-msc set desktop on     # 容器里开一个桌面
-msc set browser on     # 可选：在这个桌面上放一个 Chrome
+msc status     # Settings 一行显示 container 就可以了
 ```
 
-和联网、GPU 一样，这两个开关只能在电脑上改。打开后容器会重建一次，正在容器里跑的任务会停掉。第一次打开要在电脑上构建桌面镜像，开浏览器还要下载 Chrome，快的话一分钟以内。
+第一次启动时，电脑上要构建带桌面的镜像，几分钟。Chrome 在 agent 第一次用浏览器时才下载，约 210 MB。之后的远程桌面、`computer` 和 `browser` 都直接可用。
 
-打开以后：
+如果这台电脑是主机模式（`msc set mode host`，直接在电脑上工作，没有容器），就没有容器桌面，`computer` 和 `browser` 用的是电脑本身的屏幕和 ego lite，要在电脑上用 `msc set computer on`、`msc set browser on` 单独打开。
+
+从 msc 0.27 起，一台电脑还可以再加几个容器，每个都是 space 里一台独立的机器，有自己的桌面和浏览器，也可以加入不同的 space：
+
+```bash
+msc pair --container --name sandbox-2     # 再加一个容器，按提示配对
+msc instances                             # 列出这台电脑上的所有实例
+```
+
+在容器模式下：
 
 - agent 的 `computer` 工具会在这个容器桌面上操作，不再碰你自己的桌面。
 - `browser` 工具会用桌面上的 Chrome，登录状态存在容器的数据卷里，重建容器也不会丢。
@@ -84,7 +94,7 @@ agent 遇到自己做不了的事，比如登录、验证码，可以调用 `bro
 **浏览器是 Chrome for Testing。** 这是 Playwright 和 Puppeteer 下载的那个版本，有 Linux arm64，Apple Silicon 上的 Docker 也能用。Google 的正式版 Chrome 在 Linux 上没有 arm64，Ubuntu 的 Chromium 又只有 snap，在容器里跑不了。
 
 - msc 在你的电脑上下载一个固定版本，核对校验值，我们自己不分发。
-- 下载后只留中英文语言包，大约多 460 MB，只有开了浏览器的电脑才会下。
+- 下载后只留中英文语言包，解压后大约 460 MB，agent 第一次用浏览器时才下，同一台电脑上的容器共用一份。
 - `browser` 工具通过 DevTools 协议驱动它。容器本身就是沙箱，所以 Chrome 用 `--no-sandbox` 运行。
 
 **延迟。** 我在预览环境里量过，浏览器和电脑在同一个地方：
@@ -117,6 +127,6 @@ agent 遇到自己做不了的事，比如登录、验证码，可以调用 `bro
 
 Machine Space 一开始只能让 agent 跑命令，后来能看屏幕、用浏览器，现在人和 agent 可以看着同一块屏幕，轮流用同一套键鼠。agent 卡住的时候，不用再走到电脑前面了，手机上点开链接就能接手。
 
-已经在用的电脑，运行 `msc update`，再运行 `msc set desktop on` 就能试。还没用过的话，去 [Machine Space](https://machine.littlelittlecloud.com) 建一个 space。每个版本改了什么，在 [更新日志](https://machine.littlelittlecloud.com/releases) 里。
+已经在用的电脑，运行 `msc update` 就能试，容器模式下桌面一直都在。还没用过的话，去 [Machine Space](https://machine.littlelittlecloud.com) 建一个 space。每个版本改了什么，在 [更新日志](https://machine.littlelittlecloud.com/releases) 里。
 
 > **写在后面**：Agent Space 是我的业余项目，没有 SLA，不保证一直在线。欢迎反馈，可以发邮件到 [xiaoyun@littlelittlecloud.com](mailto:xiaoyun@littlelittlecloud.com) 找我。
