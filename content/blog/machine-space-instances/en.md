@@ -1,31 +1,28 @@
 ---
 title: "Machine Space: host mode and container mode"
 date: 2026-12-23
-summary: "msc 0.24–0.27: each machine has one mode, container or host, and one computer can be a host plus several containers."
+summary: Each machine has two modes. Container mode works in a container on the computer; host mode works directly on the computer.
 ---
 
-What changed in msc 0.24–0.27. To upgrade: `msc update`.
+Each machine in Machine Space has one of two modes.
 
-## Two modes
+**Container mode (default)**: the agent works in a Docker container on the computer and can't touch the computer itself. Commands, the desktop, the browser and the remote desktop are all available, with nothing to turn on.
 
-- **Container mode (default)**: work happens in a Docker container on the computer. Commands, the desktop (`computer`), the browser (`browser`) and the remote desktop are always there; the only switches are `msc set network` and `msc set gpu`.
-- **Host mode**: work happens directly on the computer. Turn things on one by one with `msc set shell|computer|browser on`. All start off, can only be turned on at the computer, and take `--for 30` to turn on for a while.
-- Switch with `msc set mode container|host`. Neither mode falls back to the other.
-- Chrome downloads the first time the browser is used, one copy shared by the containers on a computer; the desktop starts the first time it's needed.
+```bash
+msc set mode container
+msc set network on|off   # whether the container can reach the internet
+msc set gpu on|off       # whether the container can use the GPU
+```
 
-## One computer, several machines
+**Host mode**: the agent works directly on the computer, with your real screen and your browser's logins. Everything starts off, can only be turned on at the computer, and can be turned on for a while.
 
-- A computer can have up to one host instance and several container instances at once. Each is a separate machine in a space and can join a different space.
-- `msc pair --container [--name NAME]`, `msc pair --host`, `msc instances`, `msc remove`, `msc rename`; commands for one instance take `-i NAME`.
-- One background service runs every instance; one `msc update` upgrades them all.
-- Containers split Docker's memory and CPUs by default. The GPU goes to one container at a time; to share it, set `msc set gpu shared` on each.
-- Containers can't see each other. A host instance with its shell on can see every container, so when other instances exist, pairing a host or turning its shell on asks first.
-- Within a space, the card and `status` mark machines on the same computer; the marker doesn't match across spaces.
-- A container instance's `power` restarts or stops only its own container; only a host instance can restart the whole computer.
+```bash
+msc set mode host
+msc set shell on              # run commands
+msc set computer on           # mouse, keyboard and screenshots
+msc set browser on --for 30   # the browser, off again after 30 minutes
+```
 
-## Upgrade notes
+Container mode suits most people. Use host mode when the agent needs your own logins, or when the computer is a VM set aside for the agent.
 
-- The existing pairing moves into `~/.agent-space/instances/default` on its own, and the container is recreated once. A computer that had shell on becomes host mode, with its switches kept.
-- Known issue: after you add a container, one that's already running uses the new split only after a restart; for now run `msc restart` ([#175](https://github.com/LittleLittleCloud/agent-space/issues/175)). Several instances on Windows haven't been tried on a real machine yet.
-
-Full details are in the [release notes](https://machine.littlelittlecloud.com/releases).
+Everything that changed is in the [release notes](https://machine.littlelittlecloud.com/releases).
