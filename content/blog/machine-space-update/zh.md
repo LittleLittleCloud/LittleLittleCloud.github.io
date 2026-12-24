@@ -5,7 +5,7 @@ cover: /blog/machine-space-update/cover-zh.png
 summary: 上一篇之后，我在自己的 Windows 和 Mac 上真用了几天，改了一轮。现在 connector 是一个小程序 msc，不用装 Node，也可以不用 Docker；agent 能看屏幕、用浏览器；一台电脑能做什么，只在那台电脑上决定。
 ---
 
-[上一篇](/blog/zh/machine-space)讲了我为什么做 Machine Space：把家里的 Windows 和 MacBook Pro 放进一个 space，我和朋友都用自己的 agent 来用。
+[上一篇](/blog/zh/machine-space)讲了我为什么做 Machine Space：把家里的 Windows 和 MacBook Pro 放进一个 space，我的几个 agent 共用。
 
 写完之后我天天在用，也踩了不少坑。这几天改了一轮，从 v0.9 一直到 v0.13，现在算是告一段落。这篇讲讲改了什么，为什么这么改。
 

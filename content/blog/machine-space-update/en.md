@@ -5,7 +5,7 @@ cover: /blog/machine-space-update/cover-en.png
 summary: After the last post I used Machine Space on my own Windows box and Mac for a few days and made a round of changes. The connector is now one small program, msc, with no Node and optionally no Docker. Agents can see the screen and use a browser. And what a computer allows is decided only at that computer.
 ---
 
-[Last time](/blog/en/machine-space) I wrote about why I built Machine Space: put the Windows desktop and the MacBook Pro at home in one space, so my friend and I can each use them through our own agents.
+[Last time](/blog/en/machine-space) I wrote about why I built Machine Space: put the Windows desktop and the MacBook Pro at home in one space, so all my agents can share them.
 
 I've used it every day since, and ran into plenty of rough edges. Over the last few days I made a round of changes, v0.9 through v0.13, and that round is done now. Here's what changed and why.
 
