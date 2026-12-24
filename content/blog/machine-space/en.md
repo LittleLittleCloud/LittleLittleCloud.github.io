@@ -13,7 +13,7 @@ I have two computers at home. A Windows desktop with a GPU that I use for runnin
 
 What I wanted was simple: open one agent and use both machines. In the same conversation, have it kick off a GPU job on Windows, then come back to the Mac and edit some code. I didn't want a separate tool and a separate setup for each machine.
 
-I also use more than one agent, and I want them all to share the same set of machines. Whichever agent I open, it should see these two computers and pick up the same files and environment, without me setting everything up again for each one.
+I also use more than one agent: Claude, ChatGPT and Muse. I want them all to share the same set of machines. Whichever agent I open, it should see these two computers and pick up the same files and environment, without me setting everything up again for each one.
 
 I looked around, didn't find anything that handled both well, and ended up building Machine Space. It's built on [Agent Space](https://agentspace.littlelittlecloud.com) and lives at [machine.littlelittlecloud.com](https://machine.littlelittlecloud.com).
 

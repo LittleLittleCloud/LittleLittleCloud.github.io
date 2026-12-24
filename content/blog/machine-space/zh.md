@@ -13,7 +13,7 @@ summary: Machine Space 总览：把所有电脑放进一个 space，所有 agent
 
 我想要的很简单：开一个 agent，就能同时用这两台机器。比如在同一段对话里，先让它去 Windows 上跑个 GPU 任务，跑完再回 Mac 上改代码。我不想为每台机器单独开一套工具、各配一遍。
 
-而且我平时不止用一个 agent。我希望它们共用同一套设备：不管打开哪个 agent，看到的都是这两台机器，也能接着用同样的文件和环境，不用每个 agent 都从头配一遍。
+而且我平时不止用一个 agent，Claude、ChatGPT、Muse 都在用。我希望它们共用同一套设备：不管打开哪个 agent，看到的都是这两台机器，也能接着用同样的文件和环境，不用每个 agent 都从头配一遍。
 
 这两件事我找了一圈，没找到顺手的工具，就自己做了一个，叫 Machine Space。它基于 [Agent Space](https://agentspace.littlelittlecloud.com) 搭建，地址是 [machine.littlelittlecloud.com](https://machine.littlelittlecloud.com)。
 
