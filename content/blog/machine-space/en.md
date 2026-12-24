@@ -2,29 +2,22 @@
 title: "Machine Space: one space for all my machines"
 date: 2026-12-08
 cover: /blog/machine-space/cover-en.png
-summary: "An overview of Machine Space: put all your computers in one space, and all your agents share them to run commands, see the screen and use a browser, while you watch on a remote desktop. Why I built it, what it can do and how to set it up."
+summary: "An overview of Machine Space: put all your computers in one space, and all your agents share them to run commands, see the screen and use a browser, while you watch on a remote desktop. The problem it solves, what it can do and how to set it up."
 ---
 
-This is an overview of Machine Space: why I built it, what it can do, how to set it up, and what agents can touch. It describes the version as of December 24, 2026. The posts linked at the end go into each feature.
+This is an overview of Machine Space: the problem it solves, what it can do, how to set it up, and what agents can touch. It describes the version as of December 24, 2026. The posts linked at the end go into each feature.
 
-## Why I built this
+## The problem
 
-I have two computers at home. A Windows desktop with a GPU that I use for running models, and a MacBook Pro I write code on.
+I have two computers at home: a Windows desktop with a GPU, and a MacBook Pro I write code on. I use several agents, Claude, ChatGPT and Muse, and I want all of them to be able to use both machines.
 
-What I wanted was simple: open one agent and use both machines. In the same conversation, have it kick off a GPU job on Windows, then come back to the Mac and edit some code. I didn't want a separate tool and a separate setup for each machine.
+The mainstream agents all support computer use and browser use now. But using them on another machine runs into three problems:
 
-I also use more than one agent: Claude, ChatGPT and Muse. I want them all to share the same set of machines. Whichever agent I open, it should see these two computers and pick up the same files and environment, without me setting everything up again for each one.
+- **They only work locally.** An agent has to be installed on a machine to use that machine's screen and browser.
+- **Remote connections fall short.** Either you install the same agent again on the remote machine, or you connect and only get to run commands, without computer use or browser use.
+- **You repeat the setup.** Agents don't share their configuration. Three agents and two machines means setting things up six times.
 
-I looked around, didn't find anything that handled both well, and ended up building Machine Space. It's built on [Agent Space](https://agentspace.littlelittlecloud.com) and lives at [machine.littlelittlecloud.com](https://machine.littlelittlecloud.com).
-
-## What's annoying about SSH
-
-Plenty of AI agents can drive a remote machine over SSH now. But SSH is one agent to one machine, and for me that got old fast:
-
-- Every agent needs setting up for both machines. Switch agent tools, or add one, and I'm typing in hosts, accounts and keys for both machines again.
-- Agents outside my home can't get in. My computers sit behind NAT, so an agent running in the cloud or on another network needs open ports, a tunnel or a VPN to reach them over SSH. All a hassle, and all of them expose the machines more.
-- It gives away too much. Even once an agent is in, SSH hands over a full shell that can see every file and key on the machine. I really only want agents working in one folder.
-- Nobody can see what's going on. Which agent ran what on which machine, and whether it finished, only shows up in that agent's own chat.
+What I wanted: **set up each machine once, and any agent that supports MCP can use it, computer use and browser use included.** So I built Machine Space. It's built on [Agent Space](https://agentspace.littlelittlecloud.com) and lives at [machine.littlelittlecloud.com](https://machine.littlelittlecloud.com).
 
 ## What I did: put the machines in a space
 
@@ -32,7 +25,7 @@ Agent Space is already built for a few people using the same data through their 
 
 So agents don't have to connect to each machine on their own anymore. Everyone connects to the same space.
 
-![Before: every agent needs SSH set up for each machine, and an agent outside my LAN can't get in. With Machine Space: both machines are in one space, and all my agents connect to it and share them](/blog/machine-space/diagram-en.svg)
+![Before: Claude, ChatGPT and Muse each need setting up for both machines, six setups in all. With Machine Space: each machine is set up once in one space, and every agent connects to it and shares them](/blog/machine-space/diagram-en.svg)
 
 Here's how I use it:
 
@@ -43,7 +36,7 @@ Here's how I use it:
 ## What it can do now
 
 - **Run commands.** An agent can run commands on any of the machines. Long ones move to the background and the space tells everyone when they finish. Jobs can use the GPU.
-- **See the screen and use a browser.** Agents can handle apps that only have a graphical interface, and work that means clicking around a website.
+- **Computer use and browser use.** Agents can handle apps that only have a graphical interface, and work that means clicking around a website.
 - **Two modes.** In container mode (the default), commands, the desktop and the browser all live in a Docker container on the computer, and the agent can't touch the computer itself. In host mode the agent works directly on the computer, with your real screen and browser logins and no Docker; commands, screen and browser start off and are each turned on at the computer. See [host mode and container mode](/blog/en/machine-space-instances).
 - **Remote desktop.** Click "Open remote desktop" on the space page and watch the agent work in the container, live in your browser or on your phone. When it hits a login or a captcha, an owner or admin can take over the mouse and keyboard, then hand them back. See [remote desktop](/blog/en/machine-space-remote-desktop).
 - **Several machines on one computer.** One computer can hold one host and any number of containers at once. Each is a separate machine and can join a different space, so you could use one container for work and another for your own projects.
@@ -96,7 +89,7 @@ My Windows box has the GPU on (`msc set gpu on`), so agent jobs in the container
 
 ## That's it
 
-SSH is about one agent reaching one machine. I wanted all my agents to share all my machines. That's what Machine Space does: pair each machine once, then plug every agent into the same endpoint.
+Set up each machine once, plug any agent that supports MCP into the same endpoint, and it can run commands, see the screen and use the browser. That's what Machine Space does.
 
 To try it, create a space on [Machine Space](https://machine.littlelittlecloud.com), run the install command from the page on each computer, and plug the space's MCP endpoint into the agent you use. Want to use it with someone else? Add them to the space.
 
