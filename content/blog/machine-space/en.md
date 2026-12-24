@@ -11,11 +11,9 @@ This is an overview of Machine Space: the problem it solves, what it can do, how
 
 I have two computers at home: a Windows desktop with a GPU, and a MacBook Pro I write code on. I use several agents, Claude, ChatGPT and Muse, and I want all of them to be able to use both machines.
 
-The mainstream agents all support computer use and browser use now. But using them on another machine runs into three problems:
+Most mainstream agents support computer use and browser use now, and some can even work on another machine remotely. The problem is that **none of that setup carries over from one agent to another**: a machine I've set up for Claude is no use to ChatGPT or Muse.
 
-- **They only work locally.** An agent has to be installed on a machine to use that machine's screen and browser.
-- **Remote connections fall short.** Either you install the same agent again on the remote machine, or you connect and only get to run commands, without computer use or browser use.
-- **You repeat the setup.** Agents don't share their configuration. Three agents and two machines means setting things up six times.
+Each one needs its own program installed, signed in and given permissions on every machine, and the result only works for that vendor's agent. Three agents and two machines means doing much the same thing six times. Switch agents or add a machine, and it starts over.
 
 What I wanted: **set up each machine once, and any agent that supports MCP can use it, computer use and browser use included.** So I built Machine Space. It's built on [Agent Space](https://agentspace.littlelittlecloud.com) and lives at [machine.littlelittlecloud.com](https://machine.littlelittlecloud.com).
 

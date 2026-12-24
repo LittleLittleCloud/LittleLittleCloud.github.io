@@ -11,11 +11,9 @@ summary: Machine Space 总览：把所有电脑放进一个 space，所有 agent
 
 我家里有两台电脑：一台带显卡的 Windows 台式机，一台写代码用的 MacBook Pro。我平时会用 Claude、ChatGPT、Muse 几个 agent，希望它们都能用上这两台机器。
 
-现在主流的 agent 都支持 computer use 和 browser use，但想用到别的机器上，就会遇到三个问题：
+现在主流的 agent 大多支持 computer use 和 browser use，有的还能远程操作别的机器。问题是，**它们互相不通用**：给 Claude 配好的机器，ChatGPT 和 Muse 用不了。
 
-- **只能用在本机。** agent 要装在哪台机器上，才能操作哪台机器的屏幕和浏览器。
-- **远程连接不够用。** 要么在远程机器上把同样的 agent 再装一遍，要么只能连过去跑命令，用不了 computer use 和 browser use。
-- **重复配置。** 不同 agent 的配置不通用。三个 agent 连两台机器，就要配六遍。
+每家都要在每台机器上装自己的程序、登录、授权，配好了也只给自家的 agent 用。三个 agent 两台机器，差不多的事就要做六遍。以后换一个 agent，或者加一台机器，又得再来一轮。
 
 我想要的是：**每台机器只配置一次，所有支持 MCP 的 agent 都能用，包括 computer use 和 browser use。** 所以我做了 Machine Space。它基于 [Agent Space](https://agentspace.littlelittlecloud.com) 搭建，地址是 [machine.littlelittlecloud.com](https://machine.littlelittlecloud.com)。
 
