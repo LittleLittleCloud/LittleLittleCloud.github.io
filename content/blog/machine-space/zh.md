@@ -36,10 +36,8 @@ Agent Space 本来就是让几个人通过各自的 agent 用同一份数据的�
 - **跑命令。** agent 可以在任何一台机器上跑命令，跑得久的自动转到后台，跑完通知大家。可以用 GPU。
 - **computer use 和 browser use。** 只有图形界面的软件，或者要在网页上点来点去的事，agent 也能做。
 - **两种模式。** container mode（默认）下，命令、桌面和浏览器都在电脑上的一个 Docker 容器里，碰不到电脑本身。host mode 下，agent 直接在电脑上工作，用真实的屏幕和浏览器登录状态，不需要 Docker；命令、屏幕和浏览器默认都关着，要在电脑上分别打开。详见 [host mode 和 container mode](/blog/zh/machine-space-instances)。
-- **远程桌面。** 在 space 页面点「打开远程桌面」，就能在浏览器里实时看 agent 在容器里干活，手机上也行。遇到登录或验证码，owner 或 admin 可以接管鼠标和键盘，弄完再交还。详见 [远程桌面](/blog/zh/machine-space-remote-desktop)。
+- **远程桌面。** 在浏览器里实时看 agent 干活，需要时接过鼠标和键盘，手机上也行。下面有一节专门介绍。
 - **一台电脑，多台机器。** 一台电脑可以同时有一个 host 和多个 container，每个都是一台独立的机器，可以加进不同的 space。比如工作用一个容器，自己的项目用另一个。
-
-![远程桌面里的 Chrome，agent 打开了 Machine Space 的更新日志](/blog/machine-space-remote-desktop/desktop.png)
 
 ## 怎么用
 
@@ -70,6 +68,26 @@ Windows 上是一行 PowerShell，也在页面上直接复制。它会装好一�
 | `power` | admin 及以上 | container mode 下重启或停止容器；host mode 下重启、关机、睡眠或锁屏。要先确认 |
 
 **后台任务大家都看得到。** 跑得久的任务会转到后台，跑完了 space 会通知成员。每台机器最多同时跑 4 个任务，跑完的任务保留 7 天，谁什么时候跑了什么，都记在 space 的动态里。
+
+## 远程桌面
+
+container mode 下，每台机器的容器里都有一个桌面，agent 的 computer use 和 browser use 都在上面进行。远程桌面就是让你在浏览器里看到同一块屏幕，不用另外装软件，也不用在电脑上打开什么开关。
+
+![远程桌面里的 Chrome，agent 打开了 Machine Space 的更新日志](/blog/machine-space-remote-desktop/desktop.png)
+
+**看 agent 干活。** 在 space 页面的机器卡片上点「打开远程桌面」就行，space 里的成员都能看。不管是 Claude、ChatGPT 还是 Muse 在操作，看到的都是同一个桌面。
+
+**卡住的时候接手。** agent 遇到登录、验证码这类要人来做的事，会给出远程桌面的链接，并通知 space 里的成员。owner 或 admin 点开链接：
+
+1. 点「接管」，鼠标和键盘就归你。这时 agent 的 computer use 只能截图，不能点击和打字。
+2. 自己登录，或者把验证码填好。
+3. 点「交还」，agent 接着做。
+
+登录状态会留在容器里，下次 agent 打开同一个网站，一般不用再登录。
+
+**其他功能。** 接管时可以和远程桌面互相复制粘贴文字，也可以打开声音、切到全屏。手机上点一下是单击，两指点是右键，两指滑动是滚动，要打字就点「键盘」按钮。
+
+远程桌面同样不用在电脑上开端口。谁打开过、谁接管过，都会记在 space 的动态里。host mode 目前没有远程桌面。实现细节见 [远程桌面这篇](/blog/zh/machine-space-remote-desktop)。
 
 ## agent 能碰到什么
 

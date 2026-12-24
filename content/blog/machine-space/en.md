@@ -36,10 +36,8 @@ Here's how I use it:
 - **Run commands.** An agent can run commands on any of the machines. Long ones move to the background and the space tells everyone when they finish. Jobs can use the GPU.
 - **Computer use and browser use.** Agents can handle apps that only have a graphical interface, and work that means clicking around a website.
 - **Two modes.** In container mode (the default), commands, the desktop and the browser all live in a Docker container on the computer, and the agent can't touch the computer itself. In host mode the agent works directly on the computer, with your real screen and browser logins and no Docker; commands, screen and browser start off and are each turned on at the computer. See [host mode and container mode](/blog/en/machine-space-instances).
-- **Remote desktop.** Click "Open remote desktop" on the space page and watch the agent work in the container, live in your browser or on your phone. When it hits a login or a captcha, an owner or admin can take over the mouse and keyboard, then hand them back. See [remote desktop](/blog/en/machine-space-remote-desktop).
+- **Remote desktop.** Watch the agent work live in your browser or on your phone, and take over the mouse and keyboard when you need to. There's a section on it below.
 - **Several machines on one computer.** One computer can hold one host and any number of containers at once. Each is a separate machine and can join a different space, so you could use one container for work and another for your own projects.
-
-![Chrome on the remote desktop, where the agent opened the Machine Space release notes](/blog/machine-space-remote-desktop/desktop.png)
 
 ## How to set it up
 
@@ -70,6 +68,26 @@ After that, running `msc` on its own opens a terminal UI with the computer's sta
 | `power` | admin and up | restart or stop the container in container mode; reboot, shut down, sleep or lock in host mode. Asks for confirmation first |
 
 **Everyone sees background jobs.** Long jobs move to the background, and when one finishes the space tells its members. Each machine runs up to 4 jobs at a time, finished jobs stick around for 7 days, and the space's activity feed shows who ran what and when.
+
+## Remote desktop
+
+In container mode, each machine's container has a desktop, and that's where agents do their computer use and browser use. The remote desktop shows you that same screen in your browser. There's no extra software to install and nothing to turn on at the computer.
+
+![Chrome on the remote desktop, where the agent opened the Machine Space release notes](/blog/machine-space-remote-desktop/desktop.png)
+
+**Watch the agent work.** Click "Open remote desktop" on the machine's card in the space. Every member can watch. Whether it's Claude, ChatGPT or Muse at work, it's the same desktop.
+
+**Step in when it's stuck.** When the agent reaches something a person has to do, like a login or a captcha, it can give you the remote desktop link and notify the space's members. An owner or admin opens the link and:
+
+1. Clicks "Take over" to get the mouse and keyboard. Until they're handed back, the agent's computer use can only take screenshots, not click or type.
+2. Signs in, or solves the captcha.
+3. Clicks "Hand back", and the agent carries on.
+
+The login stays in the container, so the agent usually won't need you the next time it opens that site.
+
+**Other things it does.** While you've taken over, you can copy and paste text both ways. You can also turn on sound or go full screen. On a phone, tap to click, tap with two fingers to right-click, swipe with two fingers to scroll, and use the Keyboard button to type.
+
+The remote desktop doesn't open any ports on the computer either. Who opened it and who took over goes into the space's activity feed. Host mode doesn't have a remote desktop yet. The [remote desktop post](/blog/en/machine-space-remote-desktop) covers how it works.
 
 ## What agents can touch
 
