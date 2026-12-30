@@ -8,6 +8,8 @@ npm run dev        # Next.js dev server
 npm start          # build static export and serve it through the Worker locally (wrangler dev)
 ```
 
+`npm run build` also writes `out/sitemap.xml` (`scripts/sitemap.mjs`, run as `postbuild`) from the posts in `content/blog`; `public/robots.txt` points crawlers to it.
+
 ## Deployment (Cloudflare Workers)
 
 The site is a static Next.js export (`out/`) served by a Cloudflare Worker with
