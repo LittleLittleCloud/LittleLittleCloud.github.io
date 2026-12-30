@@ -38,6 +38,7 @@ export default function PostPage({ post }: PostPageProps) {
         {post.langs.map((l) => (
           <link key={l} rel="alternate" hrefLang={HTML_LANG[l]} href={`${SITE_URL}/blog/${l}/${post.slug}`} />
         ))}
+        <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/blog/${post.langs.includes("en") ? "en" : post.langs[0]}/${post.slug}`} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={url} />
         <meta property="og:title" content={post.title} />

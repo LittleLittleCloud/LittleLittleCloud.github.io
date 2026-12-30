@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/sitemap.mjs",
     "start": "npm run build && wrangler dev",
     "lint": "next lint",
     "typecheck:worker": "tsc -p worker",

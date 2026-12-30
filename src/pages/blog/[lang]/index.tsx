@@ -35,6 +35,7 @@ export default function BlogIndex({ lang, posts }: BlogIndexProps) {
         {LANGS.map((l) => (
           <link key={l} rel="alternate" hrefLang={HTML_LANG[l]} href={`${SITE_URL}/blog/${l}`} />
         ))}
+        <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/blog/en`} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={t.description} />
         <meta property="og:url" content={url} />
